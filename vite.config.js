@@ -21,10 +21,11 @@ export default defineConfig({
     target: 'es2015', // Target modern browsers for better optimization
     cssCodeSplit: true,
     rollupOptions: {
-      // Multi-page: the classic site (index.html) and the bento portfolio.
+      // Multi-page: the bento portfolio is the homepage (index.html); the
+      // classic React app (classic.html) serves the /project/:id pages.
       input: {
         main: 'index.html',
-        bento: 'bento.html',
+        classic: 'classic.html',
       },
       output: {
         manualChunks: {

@@ -1,37 +1,31 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hemant Sharma</title>
-
-    <!-- Start Single Page Apps for GitHub Pages -->
-    <script type="text/javascript">
-      // Single Page Apps for GitHub Pages
-      // MIT License
-      // https://github.com/rafgraph/spa-github-pages
-      // This script checks to see if a redirect is present in the query string,
-      // converts it back into the correct url and adds it to the
-      // browser's history using window.history.replaceState(...),
-      // which won't cause the browser to attempt to load the new url.
-      // When the single page app is loaded further down in this file,
-      // the correct url will be waiting in the browser's history for
-      // the single page app to route accordingly.
-      (function(l) {
-        if (l.search[1] === '/' ) {
-          var decoded = l.search.slice(1).split('&').map(function(s) {
-            return s.replace(/~and~/g, '&')
-          }).join('?');
-          window.history.replaceState(null, null,
-              l.pathname.slice(0, -1) + decoded + l.hash
-          );
-        }
-      }(window.location))
+    <title>Hemant Sharma — Portfolio</title>
+    <meta name="description" content="Hemant Sharma, multidisciplinary designer: UX, game design and research. Selected case studies." />
+    <script>
+      // Project detail pages (/project/...) live in the classic React app.
+      // GitHub Pages sends unknown paths to 404.html, which forwards them here
+      // as /?/project/...; the dev server serves this page for them directly.
+      (function (l) {
+        if (l.search[1] === '/') { l.replace('/classic.html' + l.search + l.hash); return }
+        if (/^\/project\//.test(l.pathname)) { l.replace('/classic.html?' + l.pathname + l.search.replace(/^\?/, '&') + l.hash) }
+      })(window.location)
     </script>
-    <!-- End Single Page Apps for GitHub Pages -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Mrs+Saint+Delafield&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      try { document.documentElement.dataset.theme = 'dark' } catch (e) {}
+    </script>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <div id="bento-root"></div>
+    <script type="module" src="/src/bento/main.jsx"></script>
   </body>
 </html>

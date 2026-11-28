@@ -22,7 +22,7 @@ export default function ProjectDetail() {
 
     const projectData = getProjectById(projectId)
     if (!projectData) {
-      navigate('/') // Redirect to home if project not found
+      window.location.replace('/') // Unknown project: go to the homepage
       return
     }
 
@@ -120,23 +120,11 @@ export default function ProjectDetail() {
         </div>
       )}
 
-      {/* Back to Portfolio — matches the standalone HTML project pages
-          (pico-play, momentum, flow-and-hold): amber bullet + label,
-          no capsule background. */}
-      {(() => {
-        // Visitors who came from the bento page go back there.
-        let home = null
-        try { home = sessionStorage.getItem('portfolioHome') } catch (e) {}
-        return home ? (
-          <a href={home} className={`hs-back ${styles.backButton}`}>
-            <b><span>HS</span></b><span><i aria-hidden="true">←</i><em>Back to<span className="hs-long">&nbsp;portfolio</span></em></span>
-          </a>
-        ) : (
-          <Link to="/" className={`hs-back ${styles.backButton}`}>
-            <b><span>HS</span></b><span><i aria-hidden="true">←</i><em>Back to<span className="hs-long">&nbsp;portfolio</span></em></span>
-          </Link>
-        )
-      })()}
+      {/* Back to Portfolio: a full page load to the bento homepage (the
+          classic app's own "/" route is no longer the homepage). */}
+      <a href="/#work" className={`hs-back ${styles.backButton}`}>
+        <b><span>HS</span></b><span><i aria-hidden="true">←</i><em>Back to<span className="hs-long">&nbsp;portfolio</span></em></span>
+      </a>
 
       <div className={styles.projectDetail}>
         {/* Single Scrollable Container */}
