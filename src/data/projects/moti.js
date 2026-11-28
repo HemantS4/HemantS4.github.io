@@ -6,6 +6,7 @@ import { BASE_URL } from './schema.js'
 /** @type {Project} */
 export const project = {
     id: 'moti',
+    isHidden: true,
     title: 'Moti',
     category: 'Indie Game',
     year: '2025',

@@ -12,7 +12,7 @@ export const project = {
     description: 'An applied AR game concept for autistic children with motor coordination support powered by machine learning models.',
     shortDescription: 'AR therapeutic game with ML for ASD + DCD (ongoing)',
     tools: ['Unity', 'AR Foundation', 'Machine Learning', 'Figma', 'Research Methods', 'UX Design'],
-    thumbnail: `${BASE_URL}images/projects/dp2-motor-play/thumbnail.jpg`,
+    thumbnail: `${BASE_URL}images/projects/pico-play/01-hello.jpg`,
     externalPage: `${BASE_URL}pico-play.html`,
 
     overview: `I spent weeks watching kids with autism use motor-skill apps. Most apps were either too boring (clinical) or too chaotic (overstimulating). None adapted to individual needs. DP2 is my attempt to fix that: an AR game where kids pop bubbles, step on floor pads, and catch floating objects—while a friendly mascot mirrors their movements on-screen. Built on research with N=12 field observations, 15+ app reviews, and frameworks from OT/SLP experts. Still in development.`,
@@ -177,13 +177,9 @@ Field research: kids engage most when they feel in control. Pause anytime. Skip 
     },
 
     gallery: [
-      `${BASE_URL}images/projects/dp2-motor-play/Initial research.png`,
-      `${BASE_URL}images/projects/dp2-motor-play/Apps For ASD kids.png`,
-      `${BASE_URL}images/projects/dp2-motor-play/Field Research.png`,
-      `${BASE_URL}images/projects/dp2-motor-play/Inferences.png`,
-      `${BASE_URL}images/projects/dp2-motor-play/Character Ref1.png`,
-      `${BASE_URL}images/projects/dp2-motor-play/Character Ref 2.png`,
-      `${BASE_URL}images/projects/dp2-motor-play/Hand Ref.png`
+      `${BASE_URL}images/projects/pico-play/09-how-it-plays.jpg`,
+      `${BASE_URL}images/projects/pico-play/10-characters.jpg`,
+      `${BASE_URL}images/projects/pico-play/03-first-visit.jpg`
     ],
 
     videoUrl: `${BASE_URL}images/projects/dp2-motor-play/Dp-2.mp4`,

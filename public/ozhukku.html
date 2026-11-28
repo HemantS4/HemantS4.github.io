@@ -153,7 +153,9 @@ button{font:inherit;color:inherit}
 .plane{position:absolute;left:8%;right:8%;height:190px;border-radius:10px;transform:rotateX(58deg) rotateZ(-38deg);display:flex;align-items:center;justify-content:center;font-family:var(--px);font-weight:800;font-stretch:125%;font-size:15px;text-transform:uppercase;letter-spacing:.04em;transition:transform .6s cubic-bezier(.16,1,.3,1)}
 .plane.p1{top:0;background:rgba(255,255,255,.9);border:1.5px solid var(--ink);color:var(--ink)}
 .plane.p2{top:110px;background:var(--accent);color:#fff;box-shadow:0 20px 40px -10px rgba(232,89,12,.35)}
-.plane.p3{top:220px;background:#d9dcd6;color:var(--ink);background-image:repeating-linear-gradient(0deg,transparent 0 22px,rgba(0,0,0,.06) 22px 23px),repeating-linear-gradient(90deg,transparent 0 22px,rgba(0,0,0,.06) 22px 23px)}
+.plane.p3{top:220px;background:#d9dcd6 url(images/projects/ozhukku/basemap-google-aluva.png) center/cover;color:var(--ink);border:1px solid rgba(0,0,0,.12)}
+.plane.p3 span{background:rgba(255,255,255,.9);padding:6px 10px;border-radius:6px}
+.mapcred{display:block;font-size:12px;color:var(--ink3);margin-top:6px;text-align:center}
 .stack3:hover .p1{transform:rotateX(58deg) rotateZ(-38deg) translateZ(30px)}
 .stack3:hover .p3{transform:rotateX(58deg) rotateZ(-38deg) translateZ(-30px)}
 .lk{list-style:none;margin-top:28px}
@@ -285,11 +287,12 @@ sup a{text-decoration:none;color:var(--accent);font-size:12px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}}
 </style>
+<link rel="stylesheet" href="/back-cta.css">
 </head>
 <body>
 
 <header class="top">
-  <a class="back" href="/"><span aria-hidden="true"></span>Back to Portfolio</a>
+  <a class="hs-back" href="/"><b><span>HS</span></b><span><i aria-hidden="true">←</i><em>Back to<span class="hs-long">&nbsp;portfolio</span></em></span></a>
   <nav class="nav" aria-label="Sections"><a href="#story">Story</a><a href="#research">Research</a><a href="#design">Design</a><a href="#testing">Testing</a></nav>
 </header>
 
@@ -462,11 +465,11 @@ sup a{text-decoration:none;color:var(--accent);font-size:12px}
 <!-- LAYERS -->
 <section class="band sand">
   <div class="w layers">
-    <div class="stack3 rv" aria-hidden="true">
+    <div class="rv"><div class="stack3" aria-hidden="true">
       <div class="plane p1">Calls, WhatsApp, camps, dams</div>
       <div class="plane p2">Ozhukku layer</div>
-      <div class="plane p3">Any base map</div>
-    </div>
+      <div class="plane p3"><span>Any base map</span></div>
+    </div><small class="mapcred">Base map: Google Maps, Aluva and the Periyar. Map data © Google</small></div>
     <div class="rv">
       <span class="label">Not a Google Maps add-on</span>
       <p class="sub">It’s its own web app for the desks and the wall screen. It just draws on top of whatever map the district already uses.</p>
@@ -634,6 +637,13 @@ sup a{text-decoration:none;color:var(--accent);font-size:12px}
 </main>
 
 <div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="Image preview"><img alt=""></div>
+
+<script>
+// Return visitors to the bento page when that's where they came from.
+(()=>{let h=null;try{h=sessionStorage.getItem('portfolioHome')}catch(e){}if(!h)return;const base=h.split('#')[0];
+  document.querySelectorAll('a[href="/"]').forEach(a=>a.setAttribute('href',h));
+  document.querySelectorAll('a[href="/#contact"]').forEach(a=>a.setAttribute('href',base+'#contact'));})();
+</script>
 
 <script>
 (()=>{

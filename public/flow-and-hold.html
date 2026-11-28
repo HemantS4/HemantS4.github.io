@@ -409,7 +409,7 @@ document.addEventListener('DOMContentLoaded', async function() {
           var href = a.getAttribute('href');
           var text = (a.textContent || '').trim();
           if (href === '#' && text.indexOf('Back to Portfolio') === 0) {
-            a.setAttribute('href', '/');
+            var home = '/'; try { home = sessionStorage.getItem('portfolioHome') || '/'; } catch (e) {} a.setAttribute('href', home);
           } else if (href === '#' && text.indexOf('←') === 0) {
             a.setAttribute('href', '/project/pack-less');
           } else if (href === '#' && text.indexOf('Next') === 0) {

@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Critic Case Study</title>
+<meta name="description" content="Critic: an AI design critic that questions a preclinical experiment before it runs. UX research and design case study by Hemant Sharma.">
+<meta property="og:image" content="/images/projects/critic/hero-dashboard.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&family=Fredoka:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f0f0f0; --ink:#1c1c1c; --grey:#9a9a9a; --text:#4a4a4a; --soft:#8a8a8a; --line:#d9d9d9;
+  --sage:#d3ddcb; --sage2:#b9c7b3; --sage3:#afc0aa; --sage-ink:#2e3a2d; --card:#fff;
+  --f:"Manrope","Helvetica Neue",Arial,sans-serif;
+  --padx:clamp(20px,8.6vw,120px);
+  --pady:clamp(80px,7.9vw,110px);
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--f);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+main{overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sage-ink);outline-offset:3px}
+.wrap{max-width:calc(1160px + 2*var(--padx));margin:0 auto;padding:0 var(--padx)}
+.sec{padding:var(--pady) 0}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--d,0) * 90ms)}
+.rv.in{opacity:1;transform:none}
+
+/* top bar */
+.top{position:fixed;top:0;left:0;right:0;z-index:40;padding:14px max(16px,env(safe-area-inset-left));display:flex;align-items:center;gap:16px;pointer-events:none}
+.top>*{pointer-events:auto}
+.back{display:inline-flex;align-items:center;gap:8px;font:600 16px/1 "Fredoka",var(--f);text-decoration:none;white-space:nowrap;background:rgba(28,28,28,.78);color:#fff;padding:10px 15px;border-radius:99px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.back span{width:9px;height:9px;border-radius:50%;background:#f2b134}
+.nav{margin-left:auto;display:flex;gap:2px;background:rgba(28,28,28,.78);padding:4px;border-radius:99px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.nav a{font:500 14px/1 var(--f);color:#ddd;text-decoration:none;padding:8px 12px;border-radius:99px;white-space:nowrap}
+.nav a:hover,.nav a.on{background:rgba(211,221,203,.22);color:#fff}
+.bar{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(var(--read,0));background:var(--sage-ink);z-index:41}
+@media (max-width:980px){.nav{display:none}}
+
+/* shared */
+.label{display:flex;gap:12px;align-items:center;font-weight:500;font-size:18px}
+.label img{width:18px;height:18px}
+.h2{font-weight:400;font-size:clamp(30px,3.15vw,44px);line-height:1.25;letter-spacing:-.02em;color:var(--grey);max-width:1000px;margin-top:24px}
+.h2 b{font-weight:500;color:var(--ink)}
+.chip{display:inline-flex;align-items:center;gap:10px;background:var(--sage);border-radius:99px;padding:6px 18px 6px 6px;font-weight:500;font-size:15px;white-space:nowrap}
+.chip img{width:28px;height:28px;flex:none}
+@media (max-width:480px){.chip{white-space:normal;line-height:1.3}}
+.num{font-size:14px;color:var(--soft);font-variant-numeric:tabular-nums}
+.card{background:var(--card);border-radius:24px;padding:32px 32px 36px}
+.card h3{font-weight:500;font-size:22px;letter-spacing:-.01em;margin-top:14px}
+.card p{font-size:16px;color:var(--text);margin-top:10px;line-height:1.5}
+.card.sage{background:var(--sage)}
+.card.dark{background:var(--ink);color:#fff}
+.card.dark p{color:#c9c9c9}.card.dark .num{color:#9a9a9a}
+.words .w{opacity:.15;transition:opacity .25s linear}
+
+/* hero */
+.hero{background:linear-gradient(180deg,var(--sage3) 0%,var(--bg) 55%,var(--bg) 100%);padding:clamp(96px,6.4vw,90px) 0 var(--pady);position:relative;overflow:hidden}
+.water{position:absolute;left:50%;top:-.07em;transform:translateX(-50%);font-weight:800;font-size:clamp(110px,21.4vw,300px);letter-spacing:-.04em;line-height:1;color:#fff;opacity:.45;white-space:nowrap;pointer-events:none;animation:fade 1.4s both}
+.mock{position:relative;perspective:1800px;margin-top:clamp(40px,4vw,0px)}
+.mock img{width:100%;border-radius:clamp(14px,2vw,28px);transform-origin:50% 100%;transform:rotateX(calc(var(--p,0) * 14deg)) scale(calc(1 - var(--p,0) * .06));animation:up 1.3s var(--ease) both .1s}
+.hero .stmt{font-weight:400;font-size:clamp(28px,3.15vw,44px);line-height:1.22;letter-spacing:-.02em;color:var(--grey);margin-top:56px}
+.hero .stmt b{font-weight:500;color:var(--ink)}
+.brand{display:flex;gap:16px;align-items:center;margin-top:56px}
+.brand img{width:52px;height:52px}
+.brand b{display:block;font-weight:600;font-size:20px}
+.brand span{font-size:15px;color:var(--soft)}
+.over{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:80px;border-top:1px solid #d6d6d6;padding-top:40px;margin-top:56px}
+.over h2,.over h3{font-weight:500;font-size:20px}
+.over p{font-size:17px;color:var(--text);margin-top:18px;line-height:1.6}
+.proj{display:grid;gap:10px;margin-top:18px;font-size:16px}
+.proj div{display:flex;gap:8px}.proj dt{color:var(--soft)}.proj dd{color:var(--ink)}
+.hero .chipwrap{display:flex;justify-content:center;margin-top:56px}
+@media (max-width:860px){.over{grid-template-columns:1fr;gap:32px}}
+@keyframes fade{from{opacity:0}}
+@keyframes up{from{opacity:0;translate:0 80px}}
+
+/* prototype */
+.proto{background:var(--ink);color:#f3f3f1}
+.proto .label{color:#f3f3f1}
+.proto .h2{color:#8f8f8f}.proto .h2 b{color:#fff}
+.proto .lead{margin-top:18px;font-size:18px;color:#c9c9c9;max-width:62ch}
+.screen{margin-top:48px;position:relative;border-radius:22px;background:#2a2a2a;padding:10px;box-shadow:0 40px 90px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.08)}
+.screen .vp{position:relative;aspect-ratio:1160/726;border-radius:14px;overflow:hidden;background:#f3f3f1}
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.screen .ph-load{position:absolute;inset:0;background:#f3f3f1 url(images/projects/critic/hero-dashboard.png) center/cover;transition:opacity .6s}
+.screen.ready .ph-load{opacity:0;pointer-events:none}
+.proto-foot{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-top:22px;font-size:14px;color:#9a9a9a}
+.proto-foot a{font:500 15px/1 var(--f);color:var(--ink);background:var(--sage);padding:12px 18px;border-radius:99px;text-decoration:none}
+.uses{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+.use{background:#fff;color:var(--ink);border-radius:24px;padding:26px}
+.use.dark{background:#2a2d2a;color:#fff}
+.use .pill{display:inline-block;margin-top:14px;background:var(--sage);border-radius:99px;padding:4px 10px;font-size:13px;font-weight:500}
+.use.dark .pill{background:#3a3f3a;color:#d3ddcb}
+.use h3{font-weight:500;font-size:21px;margin-top:14px}
+.use > p{font-size:15px;color:#6a6a6a;margin-top:8px}
+.use.dark > p{color:#b5b5b5}
+.use ol{list-style:none;margin-top:18px}
+.use li{display:flex;gap:12px;align-items:center;border-top:1px solid #ececec;padding:10px 0;font-size:14.5px}
+.use.dark li{border-color:#3a3a3a}
+.use li i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:600 11px/1 var(--f);font-style:normal}
+.use.dark li i{background:var(--sage2);color:var(--ink)}
+@media (max-width:900px){.uses{grid-template-columns:1fr}}
+
+/* pain points */
+.pains{display:grid;gap:24px;margin-top:40px}
+.pain{display:grid;grid-template-columns:minmax(0,1fr) 10px minmax(0,1fr);gap:40px;align-items:center;min-height:280px}
+.pain .big{text-align:right}
+.pain .big .n{font-weight:200;font-size:clamp(72px,7.9vw,110px);letter-spacing:-.04em;line-height:1;color:#c4c4c4}
+.pain .big .t{font-weight:500;font-size:clamp(24px,2.3vw,32px)}
+.pain .tl{height:280px;width:10px;border-radius:2px;transform-origin:50% 0;transform:scaleY(var(--p,1))}
+.pain:nth-child(2) .big{order:3;text-align:left}
+.pain:nth-child(2) .tl{order:2}.pain:nth-child(2) .q{order:1}
+.q{display:grid;gap:16px}
+.steps{display:inline-flex;align-items:center;gap:6px;background:#e2e2e2;border-radius:99px;padding:4px 6px;width:max-content}
+.steps i{width:26px;height:26px;border-radius:50%;background:#fff;display:grid;place-items:center;font:600 12px/1 var(--f);font-style:normal}
+.steps span{font-size:14px;font-weight:500;padding:0 8px 0 4px}
+.q blockquote{font-size:clamp(18px,1.6vw,22px);line-height:1.45;letter-spacing:-.01em}
+.who{display:flex;gap:12px;align-items:center}
+.who i{width:40px;height:40px;border-radius:50%;background:var(--sage)}
+.who b{display:block;font-weight:500;font-size:15px}.who small{font-size:13px;color:var(--soft)}
+@media (max-width:760px){
+  .pain{grid-template-columns:10px minmax(0,1fr);gap:20px;align-items:stretch}
+  .pain .big,.pain:nth-child(2) .big{order:0;grid-column:2;text-align:left}
+  .pain .tl,.pain:nth-child(2) .tl{order:0;grid-column:1;grid-row:1 / span 2;height:auto}
+  .pain .q,.pain:nth-child(2) .q{order:1;grid-column:2}
+}
+
+/* solution */
+.sol .chip{margin-top:32px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+@media (max-width:860px){.three{grid-template-columns:1fr}}
+
+/* process */
+.proc{display:grid;grid-template-columns:240px minmax(0,1fr);gap:80px;align-items:center;margin-top:48px}
+.proc .logo{width:240px;border-radius:40px;position:sticky;top:120px}
+.prow{display:grid;grid-template-columns:170px minmax(0,1fr);gap:40px;border-bottom:1px solid var(--line);padding:26px 0;opacity:.35;transition:opacity .5s}
+.prow.on{opacity:1}
+.prow .ph{display:flex;gap:10px;align-items:baseline}
+.prow .ph b{font-weight:300;font-size:44px;line-height:1}
+.prow .ph span{font-size:15px;color:var(--soft)}
+.prow h3{font-weight:500;font-size:20px}
+.prow p{font-size:16px;color:var(--text);margin-top:6px}
+@media (max-width:860px){.proc{grid-template-columns:1fr;gap:24px}.proc .logo{width:120px;border-radius:22px;position:static}.prow{grid-template-columns:1fr;gap:8px;opacity:1}}
+
+/* persona */
+.persona{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:64px;margin-top:48px}
+.pgroup{border-bottom:1px solid var(--line);padding:26px 0;display:grid;grid-template-columns:170px minmax(0,1fr);gap:40px}
+.pgroup h3{font-weight:600;font-size:13px;letter-spacing:.08em}
+.pgroup ul{list-style:none;display:grid;gap:8px;font-size:16px}
+.pgroup:first-child ul{color:var(--soft)}
+.pgroup li::before{content:"• "}
+.pcard img{width:100%;height:400px;object-fit:cover;object-position:60% 50%;border-radius:24px;transform:scale(calc(1.12 - var(--p,1) * .12));transform-origin:50% 60%}
+.pcard .clip{overflow:hidden;border-radius:24px}
+.pcard b{display:block;font-weight:500;font-size:22px;margin-top:14px}
+.pcard small{font-size:14px;color:var(--soft)}
+.pquote{font-weight:400;font-size:clamp(24px,2.3vw,32px);line-height:1.35;letter-spacing:-.015em;margin-top:48px;max-width:1160px}
+.persona-sec .chip{margin-top:32px}
+@media (max-width:860px){.persona{grid-template-columns:1fr}.pgroup{grid-template-columns:1fr;gap:12px}.pcard{max-width:420px}}
+
+/* market gap */
+.gap{display:grid;gap:8px;margin-top:40px}
+.grow{display:grid;grid-template-columns:1.25fr 1fr 1.3fr 1.5fr;gap:24px;padding:22px 28px;border-radius:18px;background:#fff;font-size:16px;align-items:center}
+.grow.head{background:none;padding:8px 28px;font-size:13px;font-weight:500;color:var(--grey)}
+.grow b{font-weight:500}
+.grow span:last-child{color:var(--text)}
+.grow.me{background:var(--sage)}.grow.me span:last-child{color:var(--ink);font-weight:500}
+.gap .grow{opacity:calc(.2 + var(--p,1) * .8)}
+.src{font-size:13px;color:var(--soft);margin-top:24px}
+@media (max-width:860px){.grow{grid-template-columns:1fr 1fr;gap:6px 16px}.grow.head{display:none}.grow b{grid-column:1 / -1}}
+
+/* user flow */
+.flow{display:flex;align-items:stretch;gap:12px;margin-top:48px}
+.flow .card{flex:1;padding:24px;border-radius:22px;opacity:clamp(.08,calc(var(--p,1) * 5 - var(--k)),1);transform:translateY(calc((1 - clamp(0,calc(var(--p,1) * 5 - var(--k)),1)) * 24px))}
+.flow .card h3{font-size:22px;margin-top:12px}
+.flow .card p{font-size:15px}
+.flow .arr{flex:none;align-self:center;width:28px;opacity:clamp(0,calc(var(--p,1) * 5 - var(--k)),1)}
+.loop{display:inline-flex;gap:12px;align-items:center;background:#fff;border-radius:99px;padding:12px 22px 12px 12px;margin-top:36px;font-size:15px}
+.loop i{width:22px;height:22px;border-radius:50%;background:var(--sage2);display:grid;place-items:center;font-style:normal;font-size:13px}
+@media (max-width:860px){.flow{flex-direction:column}.flow .arr{transform:rotate(90deg)}.loop{border-radius:18px}}
+
+/* AI behaviour */
+.six{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px}
+.six .card{padding:28px;border-radius:22px}
+.tension{font-size:clamp(20px,1.7vw,24px);line-height:1.45;max-width:900px;margin-top:48px;letter-spacing:-.01em}
+@media (max-width:860px){.six{grid-template-columns:1fr}}
+
+/* key screens */
+.shot{margin-top:48px;border-radius:clamp(16px,2.3vw,32px);overflow:hidden;transform:scale(calc(.94 + var(--p,1) * .06));opacity:calc(.3 + var(--p,1) * .7);transform-origin:50% 100%}
+.shot img{width:100%}
+.cap{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;margin-top:48px}
+.cap .ph b{display:block;font-weight:300;font-size:44px;line-height:1}
+.cap .ph span{font-size:18px;font-weight:500}
+.cap h3{font-weight:600;font-size:13px;letter-spacing:.08em}
+.cap p{font-size:18px;color:var(--text);margin-top:8px;line-height:1.55;max-width:70ch}
+@media (max-width:760px){.cap{grid-template-columns:1fr;gap:12px}.shot-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}.shot-wrap .shot{min-width:760px}}
+
+/* living design */
+.living .lead{font-size:18px;color:var(--text);margin-top:24px;max-width:900px;line-height:1.6}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.four .card{padding:24px;border-radius:22px}
+.four .card h3{font-size:20px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.two .card{padding:28px;border-radius:22px}
+.two .card p{color:var(--sage-ink)}
+@media (max-width:900px){.four{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}
+
+/* metrics */
+.five{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:40px}
+.metric{border-radius:22px;padding:24px 22px;background:#fff;display:flex;flex-direction:column;gap:10px;min-height:234px}
+.metric h3{font-weight:500;font-size:20px}
+.metric p{font-size:15px;color:var(--text);flex:1}
+.metric .pill{align-self:flex-start;background:var(--sage);border-radius:99px;padding:5px 10px;font-size:13px;font-weight:500}
+.metric.dark{background:var(--ink);color:#fff}.metric.dark p{color:#c9c9c9}.metric.dark .pill{background:var(--sage2);color:var(--ink)}
+.foot{font-size:15px;color:var(--soft);margin-top:32px;max-width:900px;line-height:1.6}
+@media (max-width:1000px){.five{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.five{grid-template-columns:1fr}.metric{min-height:0}}
+
+/* closing */
+.closing{background:linear-gradient(180deg,var(--bg) 0%,var(--sage3) 100%);padding:clamp(100px,10vw,140px) 0}
+.closing .pre{font-size:20px;color:#4a4a4a}
+.closing h2{font-weight:500;font-size:clamp(52px,6.9vw,96px);line-height:1.05;letter-spacing:-.04em;margin-top:28px}
+.closing h2 span{display:inline-block;opacity:clamp(.12,calc(var(--p,1) * 5 - var(--k)),1)}
+.closing p.say{font-size:clamp(18px,1.6vw,22px);color:var(--sage-ink);margin-top:28px;max-width:760px;line-height:1.45}
+.closing .end{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:48px}
+.closing .end a{font:500 15px/1 var(--f);background:#fff;padding:13px 18px;border-radius:99px;text-decoration:none}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+<link rel="stylesheet" href="/back-cta.css">
+</head>
+<body>
+<div class="bar" aria-hidden="true"></div>
+<header class="top">
+  <a class="hs-back" href="/"><b><span>HS</span></b><span><i aria-hidden="true">←</i><em>Back to<span class="hs-long">&nbsp;portfolio</span></em></span></a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#prototype">Prototype</a><a href="#problem">Problem</a><a href="#solution">Solution</a><a href="#process">Process</a><a href="#persona">Persona</a><a href="#flow">Flow</a><a href="#screens">Screens</a><a href="#metrics">Metrics</a>
+  </nav>
+</header>
+
+<main>
+<!-- 01 Hero -->
+<section class="hero">
+  <p class="water" aria-hidden="true">CRITIC</p>
+  <div class="wrap">
+    <div class="mock" data-p="pass"><img src="images/projects/critic/hero-dashboard.png" width="2560" height="1692" alt="Critic's design health dashboard: a score of 78 with six design checks, a power explorer and a Critic insight"></div>
+    <h1 class="stmt words" data-p="read" data-fx="words">Critic is an <b>AI design critic</b> that questions a preclinical experiment <b>before it runs</b>, catching flawed designs while they are still cheap to fix.</h1>
+    <div class="brand rv"><img src="images/projects/critic/brand.svg" width="52" height="52" alt=""><div><b>Critic</b><span>Designed for rigorous science</span></div></div>
+    <div class="over">
+      <div class="rv">
+        <h2>Overview</h2>
+        <p>Critic is a web tool that reviews the design of animal and fly studies before they start. A researcher describes the study in plain words; Critic asks the follow-up questions a good statistician would ask, then shows a design health dashboard: what is solid, what is risky, and how to fix it.</p>
+        <p>I built it from my own five years in a biology lab, where one missing control could make a year of work meaningless.</p>
+      </div>
+      <div class="rv" style="--d:1">
+        <h3>Project</h3>
+        <dl class="proj">
+          <div><dt>Project:</dt><dd>Critic</dd></div>
+          <div><dt>Category:</dt><dd>Scientific tools · AI</dd></div>
+          <div><dt>Platform:</dt><dd>Web dashboard</dd></div>
+          <div><dt>Role:</dt><dd>UX research &amp; design</dd></div>
+          <div><dt>Timeline:</dt><dd>8 weeks</dd></div>
+          <div><dt>Year:</dt><dd>2026</dd></div>
+        </dl>
+      </div>
+    </div>
+    <div class="chipwrap rv"><a class="chip" href="#prototype" style="text-decoration:none"><img src="images/projects/critic/mark.svg" width="28" height="28" alt="">Try the live prototype</a></div>
+  </div>
+</section>
+
+<!-- Prototype (first, so visitors see the solution working) -->
+<section class="proto sec" id="prototype">
+  <div class="wrap">
+    <p class="label rv"><img src="images/projects/critic/dot.svg" width="18" height="18" alt="">Prototype</p>
+    <h2 class="h2 rv">Three use cases, <b>clickable end to end</b></h2>
+    <p class="lead rv">Each flow covers one real moment in a study, from first draft to running experiment to hand-off. Click through the live prototype below; the sidebar works on every screen.</p>
+    <div class="screen rv" id="device">
+      <div class="vp">
+        <div class="ph-load" aria-hidden="true"></div>
+        <iframe title="Critic prototype (Figma)" loading="lazy" allowfullscreen
+          data-src="https://embed.figma.com/proto/36PU3ALCLPmLvIP8V3Mk0d/Critic?node-id=27-999&amp;starting-point-node-id=27-999&amp;scaling=scale-down&amp;content-scaling=fixed&amp;hide-ui=1&amp;embed-host=share"></iframe>
+      </div>
+    </div>
+    <div class="proto-foot"><span>Built in Figma with 4 screens, 2 overlays and 28 interactions.</span><a href="https://www.figma.com/proto/36PU3ALCLPmLvIP8V3Mk0d/Critic?node-id=27-999&amp;starting-point-node-id=27-999&amp;scaling=scale-down&amp;content-scaling=fixed" target="_blank" rel="noopener">Open full screen ↗</a></div>
+    <div class="uses">
+      <div class="use rv" style="--d:0"><span class="num">01</span><br><span class="pill">Before the study</span><h3>Fix a flagged issue</h3><p>Ananya opens her draft and sees an amber Independence check.</p>
+        <ol><li><i>1</i>Overview: tap the Independence check</li><li><i>2</i>Chat: Critic explains flies vs vials</li><li><i>3</i>Answer, then open the power explorer</li><li><i>4</i>Back on Overview to review power</li></ol></div>
+      <div class="use dark rv" style="--d:1"><span class="num">02</span><br><span class="pill">During the study</span><h3>Respond to new evidence</h3><p>Week 1 data contradicts the pilot effect size.</p>
+        <ol><li><i>1</i>Assumptions: Critic flags A2</li><li><i>2</i>Tap Revise A2</li><li><i>3</i>Choose 32 vials per group</li><li><i>4</i>Update design, return to Overview</li></ol></div>
+      <div class="use rv" style="--d:2"><span class="num">03</span><br><span class="pill">Hand-off</span><h3>Get PI sign-off</h3><p>The design is ready for the PI and the ethics committee.</p>
+        <ol><li><i>1</i>Overview: Send for sign-off</li><li><i>2</i>Review checks, overrides, assumptions</li><li><i>3</i>Send to PI</li><li><i>4</i>Confirmation shows the open risk</li></ol></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 Pain points -->
+<section class="sec" id="problem">
+  <div class="wrap">
+    <p class="label rv"><img src="images/projects/critic/dot.svg" width="18" height="18" alt="">Pain Points</p>
+    <h2 class="h2 rv">Understanding <b>the Problem</b></h2>
+    <div class="pains">
+      <div class="pain" data-p="read">
+        <div class="big"><p class="n">01</p><p class="t">Timing</p></div>
+        <div class="tl" style="background:#b9c7b3"></div>
+        <div class="q"><p class="steps"><i style="background:#b9c7b3">1</i><i>2</i><i>3</i><span>too late</span></p>
+          <blockquote>“I only found out my vials were the real sample size when a reviewer pointed it out. Six months of data, analysed wrong.”</blockquote>
+          <div class="who"><i aria-hidden="true"></i><div><b>PhD student · fly lab</b><small>Illustrative quote</small></div></div></div>
+      </div>
+      <div class="pain" data-p="read">
+        <div class="big"><p class="n">02</p><p class="t">Access</p></div>
+        <div class="tl" style="background:#c9c9c9"></div>
+        <div class="q"><p class="steps"><i>1</i><i style="background:#9a9a9a;color:#fff">2</i><i>3</i><span>on call</span></p>
+          <blockquote>“Our core statistician has a three-week queue. So we copy the design from the last paper and hope it holds.”</blockquote>
+          <div class="who"><i aria-hidden="true"></i><div><b>Postdoc · mouse behaviour</b><small>Illustrative quote</small></div></div></div>
+      </div>
+      <div class="pain" data-p="read">
+        <div class="big"><p class="n">03</p><p class="t">Friction</p></div>
+        <div class="tl" style="background:#1c1c1c"></div>
+        <div class="q"><p class="steps"><i>1</i><i>2</i><i style="background:#1c1c1c;color:#fff">3</i><span>paperwork</span></p>
+          <blockquote>“The design tool makes me draw my whole experiment as a diagram. I skip it and fill the ethics form from memory.”</blockquote>
+          <div class="who"><i aria-hidden="true"></i><div><b>MS student · cell biology</b><small>Illustrative quote</small></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 Solution -->
+<section class="sec sol" id="solution">
+  <div class="wrap">
+    <p class="label rv"><img src="images/projects/critic/dot.svg" width="18" height="18" alt="">The Solution</p>
+    <h2 class="h2 words" data-p="read" data-fx="words">An AI critic that interviews researchers about their study, then turns the answers into a <b>clear design health dashboard</b> before a single animal is used.</h2>
+    <p class="chip rv"><img src="images/projects/critic/mark.svg" width="28" height="28" alt="">Designed for rigorous science</p>
+    <div class="three">
+      <div class="card rv" style="--d:0"><span class="num">01</span><h3>Asks, not lists</h3><p>Critic opens with questions, and each follow-up depends on your last answer, like a statistician would.</p></div>
+      <div class="card sage rv" style="--d:1"><span class="num">02</span><h3>Shows its reasoning</h3><p>Every flag links back to the answer that triggered it, with a plain-language explanation and a fix.</p></div>
+      <div class="card rv" style="--d:2"><span class="num">03</span><h3>Never blocks</h3><p>You can override any flag with a reason. Overrides travel with the design to your PI and ethics committee.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 Design process -->
+<section class="sec" id="process">
+  <div class="wrap">
+    <p class="label rv"><img src="images/projects/critic/dot.svg" width="18" height="18" alt="">Design Process</p>
+    <h2 class="h2 rv">From research to <b>rigorous experiments</b></h2>
+    <div class="proc">
+      <img class="logo rv" src="images/projects/critic/logo-tile.png" width="480" height="480" alt="Critic logo">
+      <div data-p="read" data-fx="rows">
+        <div class="prow"><div class="ph"><b>1</b><span>Discovery</span></div><div><h3>Understanding the Problem</h3><p>Interviews with 8–10 researchers on how study designs get checked today, and by whom.</p></div></div>
+        <div class="prow"><div class="ph"><b>2</b><span>Research</span></div><div><h3>Design Autopsy</h3><p>Tagging the flaws in 10–15 real study designs to build a seeded test set.</p></div></div>
+        <div class="prow"><div class="ph"><b>3</b><span>Strategy</span></div><div><h3>Defining the Critic</h3><p>Turning findings into a question bank and six design health checks.</p></div></div>
+        <div class="prow"><div class="ph"><b>4</b><span>Design</span></div><div><h3>Design</h3><p>Playing the AI over chat first, then designing the dashboard in Figma.</p></div></div>
+        <div class="prow"><div class="ph"><b>5</b><span>Delivery</span></div><div><h3>Testing like an Experiment</h3><p>Critic versus a checklist, counterbalanced, analysed with mixed models in R.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 Persona -->
+<section class="sec persona-sec" id="persona">
+  <div class="wrap">
+    <p class="label rv"><img src="images/projects/critic/dot.svg" width="18" height="18" alt="">User Persona</p>
+    <h2 class="h2 rv">Understanding the people <b>behind the data</b></h2>
+    <div class="persona">
+      <div>
+        <div class="pgroup rv"><h3>PAIN POINTS</h3><ul><li>Designs copied from the last paper in the lab</li><li>Statistics help is weeks away</li><li>Mistakes surface only at review or analysis</li></ul></div>
+        <div class="pgroup rv"><h3>CHALLENGES</h3><ul><li>Balancing bench work, coursework and a thesis deadline</li><li>Justifying animal numbers to the ethics committee</li><li>Not knowing which design questions to ask</li></ul></div>
+        <div class="pgroup rv"><h3>GOALS</h3><ul><li>Run a study that holds up the first time</li><li>Walk into PI meetings with a design she can defend</li><li>Learn statistics by doing, not by a separate course</li></ul></div>
+      </div>
+      <figure class="pcard rv" data-p="in">
+        <div class="clip"><img src="images/projects/critic/persona.webp" width="2000" height="1333" alt="A researcher in silhouette looking out of a window at a mountain" loading="lazy"></div>
+        <figcaption><b>Ananya Rao</b><small>26 yrs • PhD student, fly neurogenetics • Proto-persona</small></figcaption>
+      </figure>
+    </div>
+    <p class="pquote words" data-p="read" data-fx="words">“I don’t need a statistics lecture. I need someone to ask me the right questions before I order 800 flies.”</p>
+    <p class="chip rv"><img src="images/projects/critic/mark.svg" width="28" height="28" alt="">Designed for rigorous science</p>
+  </div>
+</section>
+
+<!-- 06 Market gap -->
+<section class="sec">
+  <div class="wrap">
+    <p class="label rv"><img src="images/projects/critic/dot.svg" width="18" height="18" alt="">Market Gap</p>
+    <h2 class="h2 rv">What exists, and <b>what is missing</b></h2>
+    <div class="gap" role="table" aria-label="Comparison of design-review tools">
+      <div class="grow head" role="row"><span role="columnheader">Tool</span><span role="columnheader">When it helps</span><span role="columnheader">How it works</span><span role="columnheader">What it misses</span></div>
+      <div class="grow" role="row" data-p="in"><b role="cell">NC3Rs Experimental Design Assistant</b><span role="cell">Before the study</span><span role="cell">Rule-based critique of a diagram you draw</span><span role="cell">Drawing is effortful; fixed rules, no follow-up questions</span></div>
+      <div class="grow" role="row" data-p="in"><b role="cell">Benchling AI</b><span role="cell">After data exists</span><span role="cell">Picks statistical methods and fits models</span><span role="cell">Too late to fix the design</span></div>
+      <div class="grow" role="row" data-p="in"><b role="cell">Generic LLM in R</b><span role="cell">Any time</span><span role="cell">Writes code when asked</span><span role="cell">Answers what you ask, never asks what you missed</span></div>
+      <div class="grow" role="row" data-p="in"><b role="cell">Human statistician</b><span role="cell">Before the study</span><span role="cell">Probing conversation</span><span role="cell">Scarce, especially for students</span></div>
+      <div class="grow me" role="row" data-p="in"><b role="cell">Critic</b><span role="cell">Before the study</span><span role="cell">AI interview + design health dashboard</span><span role="cell">This is the gap Critic fills</span></div>
+    </div>
+    <p class="src">Sources: NC3Rs EDA (eda.nc3rs.org.uk) · Benchling AI · EcoEvoRxiv preprint on LLMs for ecological statistics</p>
+  </div>
+</section>
+
+<!-- 07 User flow -->
+<section class="sec" id="flow">
+  <div class="wrap">
+    <p class="label rv"><img src="images/projects/critic/dot.svg" width="18" height="18" alt="">User Flow</p>
+    <h2 class="h2 rv">One loop from <b>draft to sign-off</b></h2>
+    <div class="flow" data-p="read">
+      <div class="card" style="--k:0"><span class="num">01</span><h3>Describe study</h3><p>Goal, groups, measures and timing, in plain words. No diagram to draw.</p></div>
+      <img class="arr" style="--k:.6" src="images/projects/critic/arrow.svg" width="28" height="16" alt="">
+      <div class="card" style="--k:1"><span class="num">02</span><h3>Critic asks</h3><p>One question at a time; each follow-up depends on the last answer.</p></div>
+      <img class="arr" style="--k:1.6" src="images/projects/critic/arrow.svg" width="28" height="16" alt="">
+      <div class="card dark" style="--k:2"><span class="num">03</span><h3>Health dashboard</h3><p>Six checks, each with a status, the reason and a suggested fix.</p></div>
+      <img class="arr" style="--k:2.6" src="images/projects/critic/arrow.svg" width="28" height="16" alt="">
+      <div class="card" style="--k:3"><span class="num">04</span><h3>Share for sign-off</h3><p>A one-page summary for the PI and ethics committee, open risks included.</p></div>
+    </div>
+    <p class="loop rv"><i aria-hidden="true">↺</i>Fixing a flag sends you back to step 02; Critic re-checks only what changed.</p>
+  </div>
+</section>
+
+<!-- 08 AI behaviour -->
+<section class="sec">
+  <div class="wrap">
+    <p class="label rv"><img src="images/projects/critic/dot.svg" width="18" height="18" alt="">AI Behaviour</p>
+    <h2 class="h2 rv">Designed to be <b>trusted, not obeyed</b></h2>
+    <div class="six">
+      <div class="card rv" style="--d:0"><span class="num">01</span><h3>Ask before telling</h3><p>Opens with questions, not a verdict. Follow-ups depend on your answers.</p></div>
+      <div class="card rv" style="--d:1"><span class="num">02</span><h3>Show the reasoning</h3><p>Every flag links to the answer that triggered it, explained in plain words.</p></div>
+      <div class="card rv" style="--d:2"><span class="num">03</span><h3>Admit uncertainty</h3><p>Three levels: clear problem, possible problem, ask a statistician.</p></div>
+      <div class="card rv" style="--d:0"><span class="num">04</span><h3>Never block</h3><p>Override any flag with a written reason; overrides appear in the sign-off.</p></div>
+      <div class="card sage rv" style="--d:1"><span class="num">05</span><h3>Avoid over-trust</h3><p>A green dashboard says “no issues in what you told me”, never “correct”.</p></div>
+      <div class="card rv" style="--d:2"><span class="num">06</span><h3>Hand off to humans</h3><p>Hard cases route to a statistician with the conversation attached.</p></div>
+    </div>
+    <p class="tension words" data-p="read" data-fx="words">The core tension: helpful enough that students use it, cautious enough that a green dashboard is never treated as proof.</p>
+  </div>
+</section>
+
+<!-- 09 Key screens -->
+<section class="sec" id="screens">
+  <div class="wrap">
+    <p class="label rv"><img src="images/projects/critic/dot.svg" width="18" height="18" alt="">Key Screens</p>
+    <h2 class="h2 rv">Three screens, <b>one rigorous loop</b></h2>
+
+    <div class="shot-wrap"><div class="shot" data-p="in"><img src="images/projects/critic/annot-design-health.png" width="2320" height="1141" alt="Design health dashboard with eight numbered notes: study context, design health, navigation, design checks, Ask Critic, send for sign-off, power explorer, Critic insight" loading="lazy"></div></div>
+    <div class="cap rv"><div class="ph"><b>01</b><span>Overview</span></div><div><h3>DESIGN HEALTH DASHBOARD</h3><p>The hero screen. Six checks, each with a status, the reason and a fix. The score always says it is based on what you told Critic, never that the design is correct.</p></div></div>
+
+    <div class="shot-wrap"><div class="shot" data-p="in"><img src="images/projects/critic/annot-critic-chat.png" width="2320" height="1150" alt="Critic chat with eight numbered notes: context, one question at a time, explain and act, answer bar, progress, live design checks, your answer, honest gaps" loading="lazy"></div></div>
+    <div class="cap rv"><div class="ph"><b>02</b><span>Interview</span></div><div><h3>CRITIC CHAT</h3><p>One question at a time. Every answer updates the live checks on the right. Skip and “Not sure” are first-class answers, kept visible as open risks.</p></div></div>
+
+    <div class="shot-wrap"><div class="shot" data-p="in"><img src="images/projects/critic/annot-signoff.png" width="2320" height="1141" alt="Sign-off summary with eight numbered notes: study at a glance, checks with history, overrides stay visible, key assumptions, export and send, animals requested, sex as a variable, PI sign-off" loading="lazy"></div></div>
+    <div class="cap rv"><div class="ph"><b>03</b><span>Hand-off</span></div><div><h3>SIGN-OFF SUMMARY</h3><p>A one-page export for the PI and ethics committee. Overrides and open risks are listed, not hidden, so the human reviewer makes the final call.</p></div></div>
+  </div>
+</section>
+
+<!-- 09b Living design -->
+<section class="sec living">
+  <div class="wrap">
+    <p class="label rv"><img src="images/projects/critic/dot.svg" width="18" height="18" alt="">Living Design</p>
+    <h2 class="h2 rv">Designs that remember <b>why they were made</b></h2>
+    <p class="lead rv">Every study rests on assumptions: an effect size from a pilot, a hypothesis from a paper, a guess that males and females respond alike. Critic turns them into tracked items, with photos, spreadsheets and papers attached as evidence, and re-checks the design whenever new data arrives.</p>
+    <div class="shot-wrap"><div class="shot" data-p="in"><img src="images/projects/critic/annot-assumptions.png" width="2320" height="1142" alt="Assumptions ledger with nine numbered notes: filters, assumption, evidence chips, feeds, status, log new items, Critic noticed, impact, evidence timeline" loading="lazy"></div></div>
+    <div class="four">
+      <div class="card rv" style="--d:0"><span class="num">01</span><h3>Log</h3><p>Hypotheses and assumptions become items, each linked to the check it feeds, with evidence attached.</p></div>
+      <div class="card rv" style="--d:1"><span class="num">02</span><h3>New data arrives</h3><p>Each upload is checked against the assumptions it touches, not just stored.</p></div>
+      <div class="card dark rv" style="--d:2"><span class="num">03</span><h3>Critic flags</h3><p>When evidence contradicts an assumption, the affected check re-runs: power 0.82 → 0.61, 32 vials needed.</p></div>
+      <div class="card rv" style="--d:3"><span class="num">04</span><h3>You revise</h3><p>The change and its reason are logged, so the PI and future you can see why the design moved.</p></div>
+    </div>
+    <div class="two">
+      <div class="card sage rv"><h3>Not a lab notebook</h3><p>Critic logs only what supports a design decision. Full lab notebooks are already covered by tools like Benchling and LabArchives; Critic links to them instead of replacing them.</p></div>
+      <div class="card sage rv" style="--d:1"><h3>Your data stays yours</h3><p>Unpublished data is stored per lab and never used to train models. In the prototype, evidence is tagged by hand; automatic reading of photos and spreadsheets comes later.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 Success metrics -->
+<section class="sec" id="metrics">
+  <div class="wrap">
+    <p class="label rv"><img src="images/projects/critic/dot.svg" width="18" height="18" alt="">Success Metrics</p>
+    <h2 class="h2 rv">How I will know <b>it works</b></h2>
+    <div class="five">
+      <div class="metric dark rv" style="--d:0"><h3>Flaws caught</h3><p>Seeded flaws found per design, Critic vs checklist</p><span class="pill">Higher with Critic</span></div>
+      <div class="metric rv" style="--d:1"><h3>Time to review</h3><p>Minutes per design</p><span class="pill">Close to checklist</span></div>
+      <div class="metric rv" style="--d:2"><h3>Calibration</h3><p>Confidence vs flaws actually found</p><span class="pill">Confidence tracks accuracy</span></div>
+      <div class="metric rv" style="--d:3"><h3>Over-trust</h3><p>Share calling a flawed green design “correct”</p><span class="pill">As low as possible</span></div>
+      <div class="metric rv" style="--d:4"><h3>Usefulness</h3><p>“Would you use this on your next study?” (1–7)</p><span class="pill">Majority 5+</span></div>
+    </div>
+    <p class="foot rv">Study design: participants review seeded-flaw designs in two conditions (checklist vs Critic), counterbalanced. Analysed with a mixed-effects model with participant as a random effect, the same method as my thesis. Non-significant results will be reported plainly.</p>
+  </div>
+</section>
+
+<!-- 14 Closing -->
+<section class="closing">
+  <div class="wrap">
+    <p class="pre rv">And that’s the loop…</p>
+    <h2 data-p="read" aria-label="Question, test, measure, revise."><span style="--k:0">Question,</span> <span style="--k:1">test,</span><br><span style="--k:2">measure,</span> <span style="--k:3">revise.</span></h2>
+    <p class="say rv">The same loop I learned at the bench, applied to the people doing the science.</p>
+    <div class="end rv"><span class="chip"><img src="images/projects/critic/mark.svg" width="28" height="28" alt="">Hemant Sharma · Game &amp; interaction designer</span><a href="/" data-home>← All projects</a></div>
+  </div>
+</section>
+</main>
+
+<script>
+// Return visitors to the bento page when that's where they came from.
+(()=>{let h=null;try{h=sessionStorage.getItem('portfolioHome')}catch(e){}if(!h)return;
+  document.querySelectorAll('a[href="/"]').forEach(a=>a.setAttribute('href',h));})();
+</script>
+<script>
+(()=>{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+  const root=document.documentElement;
+
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.rv').forEach(el=> reduce?el.classList.add('in'):io.observe(el));
+
+  // split text into words for the scroll-lit statements (keeps the bold spans)
+  document.querySelectorAll('[data-fx="words"]').forEach(el=>{
+    const walk=node=>[...node.childNodes].forEach(n=>{
+      if(n.nodeType===3){
+        const frag=document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(t=>{ if(!t) return; if(/^\s+$/.test(t)) frag.append(t); else { const s=document.createElement('span'); s.className='w'; s.textContent=t; frag.append(s);} });
+        n.replaceWith(frag);
+      } else if(n.nodeType===1) walk(n);
+    });
+    walk(el); el._w=[...el.querySelectorAll('.w')];
+  });
+
+  // live prototype: load when near the viewport
+  const dev=document.getElementById('device'), fr=dev.querySelector('iframe');
+  new IntersectionObserver((es,o)=>{ if(es[0].isIntersecting){ fr.src=fr.dataset.src; o.disconnect(); } },{rootMargin:'600px 0px'}).observe(dev);
+  fr.addEventListener('load',()=>{ if(fr.src) setTimeout(()=>dev.classList.add('ready'),3500); });
+
+  const fx={
+    words(el,p){ const w=el._w, lit=p*(w.length+3); w.forEach((s,i)=>s.style.opacity=(.15+.85*clamp(lit-i)).toFixed(3)); },
+    rows(el,p){ [...el.children].forEach((r,i,a)=>r.classList.toggle('on',p>i/a.length*.9+.03)); }
+  };
+  const items=[...document.querySelectorAll('[data-p]')];
+  function progress(el){
+    const r=el.getBoundingClientRect(), h=innerHeight, m=el.dataset.p;
+    if(m==='read') return clamp((h*.92-r.top)/(h*.62));
+    if(m==='pass') return clamp(-r.top/Math.max(1,r.height));   // 0 in place, 1 once scrolled past
+    return clamp((h-r.top)/(h*.55));
+  }
+  let ticking=false;
+  function frame(){
+    ticking=false; const h=innerHeight;
+    for(const el of items){
+      const r=el.getBoundingClientRect(); if(r.bottom<-h||r.top>h*2) continue;
+      const p=reduce?(el.dataset.p==='pass'?0:1):progress(el);
+      el.style.setProperty('--p',p.toFixed(4));
+      const f=fx[el.dataset.fx]; if(f) f(el,p);
+    }
+    const max=root.scrollHeight-h; root.style.setProperty('--read',(max>0?scrollY/max:0).toFixed(4));
+    let cur=null; document.querySelectorAll('main section[id]').forEach(s=>{ if(s.getBoundingClientRect().top<h*.4) cur=s.id; });
+    document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));
+  }
+  const req=()=>{ if(!ticking){ ticking=true; requestAnimationFrame(frame); } };
+  addEventListener('scroll',req,{passive:true}); addEventListener('resize',req); frame();
+})();
+</script>
+</body>
+</html>

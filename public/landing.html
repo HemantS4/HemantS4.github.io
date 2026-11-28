@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Landing Case Study</title>
+<meta name="description" content="Landing: a mobile housing app for the first week in a new city. UX/UI case study by Hemant Sharma.">
+<meta property="og:image" content="/images/projects/Landing/landing-thumbnail.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@100;200;300;400;500&family=Poppins:wght@400;500;600;700&family=Fredoka:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --base:#f6f5f1; --raised:#fff; --tint:#e8f3ec;
+  --primary:#1f8a4c; --primary-ink:#0f3d2e; --accent:#8fd6a4;
+  --text:#0a0f0c; --text2:#4a5551; --muted:#7a827e; --border:#cfcdc4;
+  --inverse:#0a0f0c; --on-inverse:#f3f6f2;
+  --lime:#7bc62d; --lime6:#5fa51c; --ink9:#111311; --ink7:#2b2f2b; --gray6:#6b716b; --gray50:#f7f8f6;
+  --f:"Urbanist","Helvetica Neue",Arial,sans-serif;
+  --app:"Poppins","Helvetica Neue",Arial,sans-serif;
+  --padx:clamp(20px,6.67vw,96px);
+  --pady:clamp(84px,9.7vw,140px);
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--base);color:var(--text);font:400 17px/1.6 var(--f);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+.wrap{max-width:calc(1248px + 2*var(--padx));margin:0 auto;padding:0 var(--padx)}
+section{position:relative}
+.sec{padding:var(--pady) 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* scroll reveal (one-shot) */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--d,0) * 90ms)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- top bar ---------- */
+.top{position:fixed;top:0;left:0;right:0;z-index:40;padding:14px max(16px,env(safe-area-inset-left));display:flex;align-items:center;gap:16px;pointer-events:none}
+.top>*{pointer-events:auto}
+.back{display:inline-flex;align-items:center;gap:8px;font:600 16px/1 "Fredoka",var(--f);text-decoration:none;white-space:nowrap;background:rgba(10,15,12,.74);color:#fff;padding:10px 15px;border-radius:99px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.back span{width:9px;height:9px;border-radius:50%;background:#f2b134}
+.nav{margin-left:auto;display:flex;gap:2px;background:rgba(10,15,12,.74);padding:4px;border-radius:99px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.nav a{font:500 14px/1 var(--f);color:#d9dfda;text-decoration:none;padding:8px 12px;border-radius:99px;white-space:nowrap}
+.nav a:hover,.nav a.on{background:rgba(143,214,164,.18);color:#fff}
+.bar{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(var(--read,0));background:var(--primary);z-index:41}
+@media (max-width:900px){.nav{display:none}}
+
+/* ---------- section label ---------- */
+.label{display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;border-bottom:1px solid var(--border);font-size:14px;line-height:1}
+.label span{color:var(--text2)}
+.label b{font-weight:500;color:var(--primary);margin-right:10px}
+.mark{display:flex;gap:3px;align-items:center}
+.mark i{width:2px;border-radius:1px;background:var(--accent)}
+.mark i:nth-child(1),.mark i:nth-child(7){height:6px}
+.mark i:nth-child(2),.mark i:nth-child(6){height:9px}
+.mark i:nth-child(3),.mark i:nth-child(5){height:12px}
+.mark i:nth-child(4){height:15px;background:var(--primary)}
+.dark .label{border-color:var(--on-inverse)}
+.dark .label span{color:var(--on-inverse)}
+.dark .label b{color:var(--accent)}
+
+.h2{font-weight:300;font-size:clamp(34px,3.9vw,56px);line-height:1.12;letter-spacing:-.02em}
+.h2 .m{color:var(--muted)}
+.dark{background:var(--inverse);color:var(--on-inverse)}
+
+/* ---------- hero ---------- */
+.hero{container-type:inline-size;background:linear-gradient(180deg,#e2efe7 0%,var(--base) 100%);overflow:hidden}
+.hero-in{--u:calc(100cqw / 1440);position:relative;height:calc(var(--u) * 1240);min-height:520px}
+.hero-in::after{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(var(--u) * 160);background:linear-gradient(180deg,rgba(246,245,241,0),var(--base));z-index:4;pointer-events:none}
+.hero h1{position:absolute;left:0;right:0;top:calc(var(--u) * 110);text-align:center;font-weight:100;font-size:calc(var(--u) * 300);line-height:1;letter-spacing:-.03em;color:var(--primary-ink);
+  transform:translateY(calc(var(--p,0) * var(--u) * -120)) scale(calc(1 - var(--p,0) * .08));opacity:calc(1 - var(--p,0) * .9)}
+.hero h1 span{display:inline-block;animation:rise 1.2s var(--ease) both;animation-delay:calc(var(--i) * 55ms)}
+.hero .tag{position:absolute;left:0;right:0;top:calc(var(--u) * 440);text-align:center;font-weight:300;font-size:max(15px,calc(var(--u) * 22));color:var(--text2);animation:fade 1s .5s both}
+.hero .cta{position:absolute;left:50%;top:calc(var(--u) * 440 + max(15px,calc(var(--u) * 22)) * 1.4 + 18px);transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;font:500 14px/1 var(--f);color:var(--primary-ink);background:#fff;border:1px solid var(--border);padding:10px 16px;border-radius:99px;text-decoration:none;white-space:nowrap;animation:fade 1s .8s both;z-index:3}
+.hero .cta:hover{border-color:var(--primary)}
+.hero .cta i{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(123,198,45,.6);animation:pulse 1.8s infinite}
+.ph{position:absolute;width:calc(var(--u) * 390);animation:up 1.3s var(--ease) both}
+.ph img{width:100%;border-radius:calc(var(--u) * 44);box-shadow:0 calc(var(--u) * 40) calc(var(--u) * 80) rgba(10,61,46,.18),0 0 0 1px rgba(10,61,46,.06)}
+.ph-a{left:calc(var(--u) * 150);top:calc(var(--u) * 650);animation-delay:.25s;transform:translateY(calc(var(--p,0) * var(--u) * -60))}
+.ph-c{left:calc(var(--u) * 900);top:calc(var(--u) * 650);animation-delay:.35s;transform:translateY(calc(var(--p,0) * var(--u) * -60))}
+.ph-b{left:calc(var(--u) * 525);top:calc(var(--u) * 570);animation-delay:.15s;z-index:2;transform:translateY(calc(var(--p,0) * var(--u) * -180))}
+main{overflow-x:clip}
+@media (max-width:700px){
+  .hero-in{height:auto;min-height:0;padding-top:92px;display:flex;flex-direction:column;align-items:center}
+  .hero h1,.hero .tag,.hero .cta{position:static}
+  .hero h1{font-size:25vw}
+  .hero .tag{font-size:15px;margin-top:12px;padding:0 24px}
+  .hero .cta{transform:none;margin-top:20px}
+  .phones{position:relative;width:100%;height:78vw;margin-top:32px;overflow:hidden}
+  .ph{width:50vw}
+  .ph img{border-radius:6vw}
+  .ph-b{left:25vw;top:0}
+  .ph-a{left:-14vw;top:12vw}
+  .ph-c{left:64vw;top:12vw}
+}
+@keyframes rise{from{opacity:0;transform:translateY(.35em)}}
+@keyframes up{from{opacity:0;translate:0 120px}}
+@keyframes fade{from{opacity:0}}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(123,198,45,0)}100%{box-shadow:0 0 0 0 rgba(123,198,45,0)}}
+
+/* ---------- prototype ---------- */
+.proto{background:var(--inverse);color:var(--on-inverse)}
+.proto-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(32px,6vw,96px);align-items:center;margin-top:56px}
+.proto h2{font-weight:300;font-size:clamp(34px,3.9vw,56px);line-height:1.12;letter-spacing:-.02em}
+.proto h2 .m{color:#8d9792}
+.proto p.lead{margin-top:20px;font-size:18px;color:#c9d1cb;max-width:44ch}
+.try{list-style:none;margin-top:32px;display:grid;gap:12px;counter-reset:t}
+.try li{counter-increment:t;display:flex;gap:14px;align-items:baseline;padding:14px 0;border-top:1px solid rgba(243,246,242,.16);font-size:16px}
+.try li::before{content:counter(t,decimal-leading-zero);color:var(--accent);font-size:13px;min-width:22px}
+.proto .open{display:inline-flex;margin-top:28px;gap:8px;align-items:center;font:500 15px/1 var(--f);color:var(--inverse);background:var(--accent);padding:13px 18px;border-radius:99px;text-decoration:none}
+.proto .open:hover{background:#a6e2b8}
+.device{position:relative;width:min(390px,86vw);aspect-ratio:390/844;max-height:calc(100svh - 120px);border-radius:44px;overflow:visible;box-shadow:0 40px 90px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.1)}
+.device iframe{width:100%;height:100%;border:0;border-radius:44px;background:#0a0f0c;display:block}
+.device .ph-load{position:absolute;inset:0;border-radius:44px;background:#fff url(images/projects/Landing/editorial/phone-onboarding.png) center/cover;transition:opacity .6s}
+.device.ready .ph-load{opacity:0;pointer-events:none}
+.device .hint{position:absolute;left:50%;bottom:-38px;transform:translateX(-50%);font-size:13px;color:#8d9792;white-space:nowrap}
+@media (max-width:860px){.proto-grid{grid-template-columns:1fr}.device{margin:0 auto 30px}}
+
+/* ---------- intro ---------- */
+.intro .h2{font-size:clamp(34px,3.9vw,56px);line-height:1.15}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:80px}
+.meta div{border-top:1px solid var(--border);padding-top:14px}
+.meta dt{font-size:13px;color:var(--muted)}
+.meta dd{font-size:16px;margin-top:8px}
+@media (max-width:760px){.meta{grid-template-columns:1fr 1fr}}
+
+/* ---------- photo band ---------- */
+.band{height:clamp(260px,44.4vw,640px);overflow:hidden}
+.band img{width:100%;height:150%;object-fit:cover;transform:translateY(calc(var(--p,0) * -33%))}
+
+/* ---------- problem ---------- */
+.stmt{margin-top:64px;font-weight:300;font-size:clamp(28px,3.33vw,48px);line-height:1.2;letter-spacing:-.015em;max-width:1100px}
+.stmt .w{opacity:.16;transition:opacity .25s linear}
+.stmt .g{color:var(--primary)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6.67vw,96px);margin-top:64px;color:var(--text2);font-size:17px;line-height:1.6}
+@media (max-width:760px){.cols{grid-template-columns:1fr}}
+
+/* ---------- questions ---------- */
+.qs{padding:40px 0 clamp(100px,11vw,160px)}
+.qs h3{font-weight:300;font-size:clamp(24px,2.2vw,32px)}
+.qlist{display:grid;gap:72px;margin-top:72px}
+.q{display:flex}
+.q:nth-child(even){justify-content:flex-end}
+.q-in{transform:translateX(calc((1 - var(--p,1)) * var(--dir) * 90px));opacity:calc(.1 + var(--p,1) * .9)}
+.q:nth-child(odd) .q-in{--dir:-1}
+.q:nth-child(even) .q-in{--dir:1}
+.q-line{display:flex;gap:16px;align-items:flex-start;font-weight:300}
+.q-line i{font-style:normal;color:var(--primary);font-size:56px;line-height:.9}
+.q-line span{font-size:clamp(26px,2.8vw,40px);letter-spacing:-.01em}
+.q-meta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding-left:40px;margin-top:14px}
+.chip{background:var(--tint);color:var(--primary-ink);font-weight:500;font-size:14px;padding:7px 14px;border-radius:99px}
+.q-meta small{font-size:14px;color:var(--muted)}
+
+/* ---------- research ---------- */
+.research .h2{margin-top:72px;color:var(--on-inverse)}
+.stat{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:64px;margin-top:72px}
+.num{font-weight:200;font-size:clamp(72px,8.9vw,128px);line-height:1;letter-spacing:-.03em;color:var(--accent);font-variant-numeric:tabular-nums}
+.stat-t{padding-top:12px}
+.stat-t .say{font-weight:300;font-size:clamp(19px,1.67vw,24px);line-height:1.35}
+.stat-t .src{font-size:13px;margin-top:14px;opacity:.85}
+.stat-t .chg{font-size:13px;color:var(--accent);margin-top:38px}
+.stat-t .did{font-size:16px;line-height:1.5;margin-top:14px}
+.ticks{display:flex;justify-content:space-between;margin-top:72px;height:28px}
+.ticks i{width:2px;border-radius:1px;background:var(--on-inverse);opacity:.9;transition:background .2s}
+.ticks i.lit{background:var(--accent)}
+@media (max-width:760px){.stat{grid-template-columns:1fr;gap:16px}.ticks i:nth-child(2n){display:none}}
+
+/* ---------- process ---------- */
+.process .h2{margin-top:56px}
+.stages{display:grid;grid-template-columns:repeat(3,1fr);background:var(--raised);border-radius:24px;padding:32px 0;margin-top:56px;position:relative;overflow:hidden}
+.stages::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--primary);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.stage{text-align:center;transition:color .4s}
+.stage b{display:block;font-weight:300;font-size:clamp(24px,2.2vw,32px);color:var(--muted);transition:color .4s}
+.stage small{font-size:13px;color:var(--muted)}
+.stage.on b{color:var(--text)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:24px}
+.card{background:linear-gradient(180deg,var(--tint) 0%,var(--base) 100%);border-radius:24px;padding:28px 28px 56px}
+.card li{list-style:none;display:flex;gap:12px;align-items:center;font-size:18px;padding:9px 0}
+.card li img{width:18px;height:18px;flex:none}
+@media (max-width:760px){.cards{grid-template-columns:1fr}.stages{padding:20px 0}}
+
+/* ---------- user flow ---------- */
+.flowsec{background:linear-gradient(180deg,var(--base) 0%,#e2efe7 100%)}
+.flowsec .h2{margin-top:64px}
+.flow{display:flex;align-items:center;margin-top:120px;margin-bottom:60px}
+.fs{flex:148 0 0;min-width:0;display:grid;grid-template-rows:40px 70px 40px 70px 40px;justify-items:center}
+.fs>*{grid-column:1}
+.hl{flex:127 0 0;height:1.5px;position:relative}
+.hl::before,.vl::before{content:"";position:absolute;inset:0;background:var(--primary);transform-origin:0 50%;transform:scaleX(clamp(0,calc(var(--p,1) * 11 - var(--k)),1))}
+.vl{width:1.5px;position:relative;grid-row:2}
+.vl.dn{grid-row:4}
+.vl::before{transform-origin:50% 100%;transform:scaleY(clamp(0,calc(var(--p,1) * 11 - var(--k)),1))}
+.vl.dn::before{transform-origin:50% 0}
+.hl b,.vl b{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--primary);opacity:clamp(0,calc(var(--p,1) * 11 - var(--k)),1)}
+.hl b{top:-2.75px}.hl b:first-of-type{left:-3.5px}.hl b:last-of-type{right:-3.5px}
+.vl b{left:-2.75px}.vl b:first-of-type{top:-3.5px}.vl b:last-of-type{bottom:-3.5px}
+.node{width:100%;height:40px;display:grid;place-items:center;background:var(--raised);border-radius:10px;box-shadow:0 2px 4px rgba(10,15,13,.06);font-size:clamp(11px,1vw,14px);white-space:nowrap;padding:0 6px;
+  opacity:clamp(0,calc(var(--p,1) * 11 - var(--k) + 1),1);transform:translateY(calc((1 - clamp(0,calc(var(--p,1) * 11 - var(--k) + 1),1)) * 10px))}
+.node.main{grid-row:3}.node.upn{grid-row:1}.node.dnn{grid-row:5}
+.node.go{background:var(--primary);color:#fff}
+@media (max-width:760px){
+  .flow{flex-direction:column;align-items:stretch;margin-top:56px}
+  .fs{display:flex;flex-direction:column;gap:8px}
+  .fs .node{order:0}.fs .node.main{order:-1;font-weight:500}
+  .fs .node.upn,.fs .node.dnn{width:auto;margin-left:28px;height:34px;justify-items:start;padding:0 14px;background:rgba(255,255,255,.6)}
+  .vl{display:none}
+  .hl{flex:none;height:28px;width:1.5px;margin-left:28px}
+  .hl::before{transform-origin:50% 0;transform:scaleY(clamp(0,calc(var(--p,1) * 11 - var(--k)),1))}
+  .hl b{display:none}
+}
+
+/* ---------- final screens ---------- */
+.screens .h2{margin-top:64px;color:var(--on-inverse)}
+.row{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(8px,.8vw,10px);margin-top:64px}
+.row img{width:100%;border-radius:clamp(14px,1.5vw,22px);transform:translateY(calc((1 - var(--p,1)) * (60px + var(--k) * 40px)));opacity:calc(.2 + var(--p,1) * .8)}
+.caps{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;margin-top:64px}
+.caps div{border-top:1px solid var(--on-inverse);padding-top:16px}
+.caps b{display:block;font-weight:400;font-size:14px;color:var(--accent)}
+.caps p{font-size:15px;line-height:1.5;margin-top:10px}
+@media (max-width:900px){
+  .row,.caps{display:none}
+  .pairs{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:28px 14px;margin-top:48px}
+}
+.pairs{display:none}
+.pairs figure img{border-radius:16px}
+.pairs figcaption{margin-top:12px;font-size:14px;line-height:1.45}
+.pairs figcaption b{display:block;font-weight:400;color:var(--accent);margin-bottom:4px}
+
+/* ---------- annotated ---------- */
+.annots .h2{margin-top:64px}
+.annots .intro-p{margin-top:64px;font-size:18px;line-height:1.6;color:var(--muted);max-width:820px}
+.annot{height:calc(100svh + var(--n) * 38svh);margin-top:24px}
+.annot-sticky{position:sticky;top:0;height:100svh;display:grid;place-items:center}
+.annot-stage{--u:calc(100cqw / 1248);container-type:inline-size;position:relative;width:min(100%,calc((100svh - 110px) * 1248 / var(--h)));aspect-ratio:1248 / var(--h);background:var(--gray50);border-radius:calc(var(--u) * 27.73);margin-top:40px;font-family:var(--app)}
+.annot-stage>*,.co>*{position:absolute}
+.annot-title{left:calc(var(--u) * 69.33);top:calc(var(--u) * 48.53);font-weight:600;font-size:calc(var(--u) * 27.73);line-height:normal;color:var(--ink9);white-space:nowrap}
+.annot-job{left:calc(var(--u) * 69.33);top:calc(var(--u) * 90.13);font-size:calc(var(--u) * 13.87);line-height:normal;color:var(--gray6);white-space:nowrap}
+.annot-phone{left:calc(var(--u) * 411.5);top:calc(var(--u) * 121.33);width:calc(var(--u) * 425)}
+.co{position:static}
+.co-box{left:calc(var(--u) * var(--x));top:calc(var(--u) * var(--y));width:calc(var(--u) * 308.53);display:grid;gap:calc(var(--u) * 5.2);transition:opacity .5s var(--ease),translate .6s var(--ease)}
+.co-head{display:flex;gap:calc(var(--u) * 8.67);align-items:center;font-weight:600;font-size:calc(var(--u) * 13.87);line-height:normal;color:var(--ink9)}
+.co-head b{flex:none;width:calc(var(--u) * 22.53);height:calc(var(--u) * 22.53);border-radius:50%;background:var(--lime);display:grid;place-items:center;font-weight:700;font-size:calc(var(--u) * 10.4)}
+.co-box ul{list-style:none;display:grid;gap:calc(var(--u) * 5.2)}
+.co-box li{font-size:calc(var(--u) * 11.27);line-height:calc(var(--u) * 17.33);color:var(--ink7);width:calc(var(--u) * 286)}
+.co-box li::before{content:"•  ";white-space:pre}
+.co-line{left:calc(var(--u) * var(--lx));top:calc(var(--u) * var(--ly));width:calc(var(--u) * var(--lw));height:max(1px,calc(var(--u) * 1.3));background:var(--lime6);transition:transform .5s var(--ease) .1s}
+.co-l .co-line{transform-origin:0 50%}.co-r .co-line{transform-origin:100% 50%}
+.co-dot{left:calc(var(--u) * var(--dx));top:calc(var(--u) * var(--dy));width:calc(var(--u) * 8.67);height:calc(var(--u) * 8.67);border-radius:50%;background:var(--lime6);border:calc(var(--u) * 1.73) solid #fff;transition:transform .4s var(--ease) .35s}
+.js .co:not(.on) .co-box{opacity:0}
+.js .co-l:not(.on) .co-box{translate:calc(var(--u) * -24) 0}
+.js .co-r:not(.on) .co-box{translate:calc(var(--u) * 24) 0}
+.js .co:not(.on) .co-line{transform:scaleX(0)}
+.js .co:not(.on) .co-dot{transform:scale(0)}
+.co.on .co-box{opacity:1}
+.annot-count{position:absolute;right:calc(var(--u) * 69.33);top:calc(var(--u) * 52);font:500 calc(var(--u) * 13) var(--app);color:var(--gray6)}
+@media (max-width:900px){
+  .annot{height:auto;margin-top:40px}
+  .annot-sticky{position:static;height:auto;display:block}
+  .annot-stage{width:100%;aspect-ratio:auto;container-type:normal;border-radius:22px;padding:28px 20px;display:flex;flex-direction:column;gap:14px;margin-top:0}
+  .annot-stage>*,.co>*{position:static}
+  .annot-title{font-size:22px;white-space:normal}
+  .annot-job{font-size:14px;white-space:normal;margin-top:-8px}
+  .annot-phone{width:min(300px,82%);margin:8px auto}
+  .annot-count,.co-line,.co-dot{display:none}
+  .co{position:static}
+  .co-box{width:auto;gap:6px;opacity:1!important;translate:none!important;background:#fff;border-radius:14px;padding:14px}
+  .co-head{gap:10px;font-size:15px}
+  .co-head b{width:24px;height:24px;font-size:11px}
+  .co-box li{font-size:13.5px;line-height:1.5;width:auto}
+}
+
+/* ---------- closing ---------- */
+.closing{background:var(--tint);text-align:center;padding:clamp(100px,11vw,160px) 0}
+.closing h2{font-weight:100;font-size:clamp(48px,6.67vw,96px);letter-spacing:-.02em;color:var(--primary-ink);line-height:1.1}
+.closing p{font-size:16px;color:var(--muted);margin-top:20px}
+.closing .end{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:40px}
+.closing .end a{font:500 15px/1 var(--f);text-decoration:none;padding:13px 18px;border-radius:99px;border:1px solid var(--primary-ink);color:var(--primary-ink)}
+.closing .end a:first-child{background:var(--primary-ink);color:#fff}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+<link rel="stylesheet" href="/back-cta.css">
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+<div class="bar" aria-hidden="true"></div>
+<header class="top">
+  <a class="hs-back" href="/"><b><span>HS</span></b><span><i aria-hidden="true">←</i><em>Back to<span class="hs-long">&nbsp;portfolio</span></em></span></a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#prototype">Prototype</a><a href="#problem">Problem</a><a href="#research">Research</a><a href="#process">Process</a><a href="#flow">Flow</a><a href="#screens">Screens</a><a href="#decisions">Decisions</a>
+  </nav>
+</header>
+
+<main>
+<!-- 00 Hero -->
+<section class="hero" aria-label="Landing">
+  <div class="hero-in" data-p="pass">
+    <h1 aria-label="Landing"><span style="--i:0">L</span><span style="--i:1">a</span><span style="--i:2">n</span><span style="--i:3">d</span><span style="--i:4">i</span><span style="--i:5">n</span><span style="--i:6">g</span></h1>
+    <p class="tag">Find a flat in the week you’re sleeping in a hotel.</p>
+    <a class="cta" href="#prototype"><i aria-hidden="true"></i>Try the live prototype</a>
+    <div class="phones">
+    <div class="ph ph-a"><img src="images/projects/Landing/editorial/phone-onboarding.png" width="780" height="1688" alt="Onboarding screen: when do you land in Bangalore, with a hotel runway of 7 nights costing ₹9,800"></div>
+    <div class="ph ph-c"><img src="images/projects/Landing/editorial/phone-decision.png" width="780" height="1688" alt="Decision screen: two finalists, Koramangala and HSR Layout, with what you give up for each"></div>
+    <div class="ph ph-b"><img src="images/projects/Landing/editorial/phone-home.png" width="780" height="1688" alt="Home screen: ₹8,400 of hotel runway left, a vouched flat from Aditi, areas near campus and the shortlist"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Prototype -->
+<section class="proto dark sec" id="prototype">
+  <div class="wrap">
+    <div class="label rv"><p><b>00</b><span>Prototype</span></p><div class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="proto-grid">
+      <div>
+        <h2 class="rv">Tap through it first,<br><span class="m">read why after.</span></h2>
+        <p class="lead rv" style="--d:1">This is the clickable Figma prototype: ten screens from the day you land to the flat you lock in. Tap the buttons as you would on a phone.</p>
+        <ol class="try rv" style="--d:2">
+          <li>Set the day you land and watch the hotel runway count in rupees</li>
+          <li>Open the flat Aditi vouched for and read the Honest Ten</li>
+          <li>Compare two finalists and see what you give up for each</li>
+        </ol>
+        <a class="open rv" style="--d:3" href="https://www.figma.com/proto/pgtFbU9xk9Q7EMCzxbWkdd/Landing-UX?node-id=139-45&amp;starting-point-node-id=139-45&amp;scaling=scale-down&amp;content-scaling=fixed" target="_blank" rel="noopener">Open full screen ↗</a>
+      </div>
+      <div class="device rv" style="--d:1" id="device">
+        <div class="ph-load" aria-hidden="true"></div>
+        <iframe title="Landing app prototype (Figma)" loading="lazy" allowfullscreen
+          data-src="https://embed.figma.com/proto/pgtFbU9xk9Q7EMCzxbWkdd/Landing-UX?node-id=139-45&amp;starting-point-node-id=139-45&amp;scaling=contain&amp;content-scaling=fixed&amp;hide-ui=1&amp;embed-host=share&amp;bg-color=ffffff"></iframe>
+        <span class="hint">Live prototype · tap to interact</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 Intro -->
+<section class="intro sec">
+  <div class="wrap">
+    <h2 class="h2 rv">A housing tool for the first week,<br><span class="m">not for browsing for a month.</span></h2>
+    <dl class="meta">
+      <div class="rv" style="--d:0"><dt>Product</dt><dd>Mobile app for students and new-city movers</dd></div>
+      <div class="rv" style="--d:1"><dt>My role</dt><dd>Solo · research, UX, UI</dd></div>
+      <div class="rv" style="--d:2"><dt>Timeline</dt><dd>2 weeks · 2026</dd></div>
+      <div class="rv" style="--d:3"><dt>Tools</dt><dd>Figma · Claude</dd></div>
+    </dl>
+  </div>
+</section>
+
+<div class="band" data-p="pass" aria-hidden="true"><img src="images/projects/Landing/editorial/photo-band.jpg" width="1200" height="1834" alt="" loading="lazy"></div>
+
+<!-- 02 Problem -->
+<section class="sec" id="problem">
+  <div class="wrap">
+    <div class="label rv"><p><b>02</b><span>The problem</span></p><div class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <p class="stmt" data-p="read" data-fx="words"><span class="g">Day 4.</span> The hotel bill has already picked the flat, and a 90-minute commute starts to read as fine.</p>
+    <div class="cols">
+      <p class="rv">Students and early-career movers get a week, not a month. Brokers gatekeep the good stock, trust lives in a senior’s WhatsApp message, and every night at ₹1,400 makes the next flat feel acceptable.</p>
+      <p class="rv" style="--d:1">Landing turns that week into one honest decision: a clock that shows what delay costs, vouches from people in your own network, and a written line on what you give up.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Questions -->
+<section class="qs">
+  <div class="wrap">
+    <h3 class="rv">Four questions, one decision</h3>
+    <div class="qlist">
+      <div class="q" data-p="in"><div class="q-in"><p class="q-line"><i aria-hidden="true">“</i><span>How much is waiting costing me?</span></p><p class="q-meta"><span class="chip">₹8,400 left on the runway</span><small>Runway countdown</small></p></div></div>
+      <div class="q" data-p="in"><div class="q-in"><p class="q-line"><i aria-hidden="true">“</i><span>Who has actually lived there?</span></p><p class="q-meta"><span class="chip">Vouched by Aditi, senior ’23</span><small>Vouched feed</small></p></div></div>
+      <div class="q" data-p="in"><div class="q-in"><p class="q-line"><i aria-hidden="true">“</i><span>Will they rent to me?</span></p><p class="q-meta"><span class="chip">Accepts bachelors</span><small>Listing · The Honest Ten</small></p></div></div>
+      <div class="q" data-p="in"><div class="q-in"><p class="q-line"><i aria-hidden="true">“</i><span>What am I giving up?</span></p><p class="q-meta"><span class="chip">₹10k/month more, 90 min less commute</span><small>Decision screen</small></p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 Research -->
+<section class="research dark sec" id="research">
+  <div class="wrap">
+    <div class="label rv"><p><b>03</b><span>Research · 3 lived moves, 2 interviews, 4-app audit</span></p><div class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <h2 class="h2 rv">What the moves say<br>about the first week in a city</h2>
+
+    <div class="stat rv">
+      <p class="num" data-p="in" data-fx="count" data-to="1400" data-pre="₹" data-comma>₹1,400</p>
+      <div class="stat-t"><p class="say">a night at Zostel while searching. Every night made the next flat feel more acceptable.</p><p class="src">Three lived moves + classmate interview, Oct 2026</p><p class="chg">What it changed</p><p class="did">The runway banner ticks in rupees on every screen, so delay never hides.</p></div>
+    </div>
+    <div class="ticks" data-p="in" data-fx="ticks" data-lit="72" aria-hidden="true"></div>
+
+    <div class="stat rv">
+      <p class="num" data-p="in" data-fx="count" data-to="38" data-pre="₹" data-suf="k">₹38k</p>
+      <div class="stat-t"><p class="say">broker fee quoted on day 2: a full month’s rent, for flats someone else had already seen.</p><p class="src">Autoethnography, Bangalore 2024</p><p class="chg">What it changed</p><p class="did">Vouch-first routing shows flats with real human trust before broker stock.</p></div>
+    </div>
+    <div class="ticks" data-p="in" data-fx="ticks" data-lit="48" aria-hidden="true"></div>
+
+    <div class="stat rv">
+      <p class="num" data-p="in" data-fx="count" data-to="5" data-from="1" data-pre="Day ">Day 5</p>
+      <div class="stat-t"><p class="say">The flat that mattered came from one message from a senior, not from any app.</p><p class="src">User journey, the first week</p><p class="chg">What it changed</p><p class="did">Vouches from your college, company and friends run under every screen.</p></div>
+    </div>
+    <div class="ticks" data-p="in" data-fx="ticks" data-lit="60" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- 04 Process -->
+<section class="process sec" id="process">
+  <div class="wrap">
+    <div class="label rv"><p><b>04</b><span>Design process</span></p><div class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <h2 class="h2 rv">From three messy moves<br><span class="m">to one honest decision</span></h2>
+    <div class="stages" data-p="read" data-fx="stages">
+      <div class="stage"><b>Research</b><small>Stage 01</small></div>
+      <div class="stage"><b>Structure</b><small>Stage 02</small></div>
+      <div class="stage"><b>Solution</b><small>Stage 03</small></div>
+    </div>
+    <div class="cards">
+      <ul class="card rv" style="--d:0"><li><img src="images/projects/Landing/editorial/icon-check.svg" width="18" height="18" alt="">3 lived moves</li><li><img src="images/projects/Landing/editorial/icon-check.svg" width="18" height="18" alt="">2 peer interviews</li><li><img src="images/projects/Landing/editorial/icon-check.svg" width="18" height="18" alt="">4-app audit</li></ul>
+      <ul class="card rv" style="--d:1"><li><img src="images/projects/Landing/editorial/icon-check.svg" width="18" height="18" alt="">Observed truths</li><li><img src="images/projects/Landing/editorial/icon-check.svg" width="18" height="18" alt="">Design principles</li><li><img src="images/projects/Landing/editorial/icon-check.svg" width="18" height="18" alt="">Information architecture</li></ul>
+      <ul class="card rv" style="--d:2"><li><img src="images/projects/Landing/editorial/icon-check.svg" width="18" height="18" alt="">Clock + trust layer</li><li><img src="images/projects/Landing/editorial/icon-check.svg" width="18" height="18" alt="">UI design</li><li><img src="images/projects/Landing/editorial/icon-check.svg" width="18" height="18" alt="">Design system</li><li><img src="images/projects/Landing/editorial/icon-check.svg" width="18" height="18" alt="">Decision screen</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- 05 User flow -->
+<section class="flowsec sec" id="flow">
+  <div class="wrap">
+    <div class="label rv"><p><b>05</b><span>User flow</span></p><div class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <h2 class="h2 rv">Two taps from landing<br><span class="m">to a locked-in flat</span></h2>
+    <div class="flow" data-p="read" role="list">
+      <div class="fs" role="listitem"><span class="node main" style="--k:0">Onboarding</span></div>
+      <div class="hl" style="--k:1"><b></b><b></b></div>
+      <div class="fs" role="listitem">
+        <span class="node upn" style="--k:3">Runway</span><span class="vl" style="--k:2.5"><b></b><b></b></span>
+        <span class="node main" style="--k:2">Shortlist</span>
+        <span class="vl dn" style="--k:2.5"><b></b><b></b></span><span class="node dnn" style="--k:3">Vouched feed</span>
+      </div>
+      <div class="hl" style="--k:3.5"><b></b><b></b></div>
+      <div class="fs" role="listitem">
+        <span class="node upn" style="--k:5.5">The Honest Ten</span><span class="vl" style="--k:5"><b></b><b></b></span>
+        <span class="node main" style="--k:4.5">Listing</span>
+        <span class="vl dn" style="--k:5"><b></b><b></b></span><span class="node dnn" style="--k:5.5">Book a visit</span>
+      </div>
+      <div class="hl" style="--k:6"><b></b><b></b></div>
+      <div class="fs" role="listitem">
+        <span class="node upn" style="--k:8">Compare</span><span class="vl" style="--k:7.5"><b></b><b></b></span>
+        <span class="node main" style="--k:7">Decision</span>
+        <span class="vl dn" style="--k:7.5"><b></b><b></b></span><span class="node dnn" style="--k:8">Pass on a vouch</span>
+      </div>
+      <div class="hl" style="--k:8.5"><b></b><b></b></div>
+      <div class="fs" role="listitem"><span class="node main go" style="--k:9.5">Lock in</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 Final screens -->
+<section class="screens dark sec" id="screens">
+  <div class="wrap">
+    <div class="label rv"><p><b>06</b><span>Final screens</span></p><div class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <h2 class="h2 rv">One clock, one trust layer,<br>under every screen</h2>
+
+    <div class="row" data-p="in">
+      <img style="--k:0" src="images/projects/Landing/editorial/screen-01-onboarding.png" width="484" height="1047" alt="Onboarding: when do you land" loading="lazy">
+      <img style="--k:1" src="images/projects/Landing/editorial/screen-03-shortlist.png" width="484" height="1047" alt="Home: shortlist" loading="lazy">
+      <img style="--k:2" src="images/projects/Landing/editorial/screen-04-vouched.png" width="484" height="1047" alt="Vouched feed" loading="lazy">
+      <img style="--k:3" src="images/projects/Landing/editorial/screen-06-listing.png" width="484" height="1047" alt="Listing: the Honest Ten" loading="lazy">
+      <img style="--k:4" src="images/projects/Landing/editorial/screen-08-decision.png" width="484" height="1047" alt="Decision: two finalists" loading="lazy">
+    </div>
+    <div class="caps">
+      <div class="rv" style="--d:0"><b>Onboarding</b><p>The clock starts at landing: three questions, then a visible hotel runway.</p></div>
+      <div class="rv" style="--d:1"><b>Shortlist</b><p>Flats sort by what the delay saves, not by what the broker pushes.</p></div>
+      <div class="rv" style="--d:2"><b>Vouched</b><p>Flats people in your world have lived in, with one honest fallback.</p></div>
+      <div class="rv" style="--d:3"><b>Listing</b><p>The Honest Ten: the facts you need before you message an owner.</p></div>
+      <div class="rv" style="--d:4"><b>Decision</b><p>Two finalists, what you give up in writing, then lock in.</p></div>
+    </div>
+
+    <div class="row" data-p="in">
+      <img style="--k:0" src="images/projects/Landing/editorial/screen-02-who-you-know.png" width="484" height="1047" alt="Onboarding: who do you know" loading="lazy">
+      <img style="--k:1" src="images/projects/Landing/editorial/screen-05-empty-network.png" width="484" height="1047" alt="Vouched: empty network" loading="lazy">
+      <img style="--k:2" src="images/projects/Landing/editorial/screen-07-book-visit.png" width="484" height="1047" alt="Listing: book a visit" loading="lazy">
+      <img style="--k:3" src="images/projects/Landing/editorial/screen-09-locked-in.png" width="484" height="1047" alt="Locked in: confirmation" loading="lazy">
+      <img style="--k:4" src="images/projects/Landing/editorial/screen-10-write-vouch.png" width="484" height="1047" alt="Write a vouch" loading="lazy">
+    </div>
+    <div class="caps">
+      <div class="rv" style="--d:0"><b>Who you know</b><p>Connect college, company or friends once; we never read your messages.</p></div>
+      <div class="rv" style="--d:1"><b>Empty network</b><p>No vouches yet? It says so, then opens the city-wide pool.</p></div>
+      <div class="rv" style="--d:2"><b>Book a visit</b><p>Every day labelled by where it sits in your week.</p></div>
+      <div class="rv" style="--d:3"><b>Locked in</b><p>A receipt of what you saved, and what to do next.</p></div>
+      <div class="rv" style="--d:4"><b>Write a vouch</b><p>Two signed lines that become the next junior’s trust.</p></div>
+    </div>
+
+    <!-- small screens: image + caption pairs -->
+    <div class="pairs">
+      <figure><img src="images/projects/Landing/editorial/screen-01-onboarding.png" width="484" height="1047" alt="" loading="lazy"><figcaption><b>Onboarding</b>The clock starts at landing: three questions, then a visible hotel runway.</figcaption></figure>
+      <figure><img src="images/projects/Landing/editorial/screen-02-who-you-know.png" width="484" height="1047" alt="" loading="lazy"><figcaption><b>Who you know</b>Connect college, company or friends once; we never read your messages.</figcaption></figure>
+      <figure><img src="images/projects/Landing/editorial/screen-03-shortlist.png" width="484" height="1047" alt="" loading="lazy"><figcaption><b>Shortlist</b>Flats sort by what the delay saves, not by what the broker pushes.</figcaption></figure>
+      <figure><img src="images/projects/Landing/editorial/screen-04-vouched.png" width="484" height="1047" alt="" loading="lazy"><figcaption><b>Vouched</b>Flats people in your world have lived in, with one honest fallback.</figcaption></figure>
+      <figure><img src="images/projects/Landing/editorial/screen-05-empty-network.png" width="484" height="1047" alt="" loading="lazy"><figcaption><b>Empty network</b>No vouches yet? It says so, then opens the city-wide pool.</figcaption></figure>
+      <figure><img src="images/projects/Landing/editorial/screen-06-listing.png" width="484" height="1047" alt="" loading="lazy"><figcaption><b>Listing</b>The Honest Ten: the facts you need before you message an owner.</figcaption></figure>
+      <figure><img src="images/projects/Landing/editorial/screen-07-book-visit.png" width="484" height="1047" alt="" loading="lazy"><figcaption><b>Book a visit</b>Every day labelled by where it sits in your week.</figcaption></figure>
+      <figure><img src="images/projects/Landing/editorial/screen-08-decision.png" width="484" height="1047" alt="" loading="lazy"><figcaption><b>Decision</b>Two finalists, what you give up in writing, then lock in.</figcaption></figure>
+      <figure><img src="images/projects/Landing/editorial/screen-09-locked-in.png" width="484" height="1047" alt="" loading="lazy"><figcaption><b>Locked in</b>A receipt of what you saved, and what to do next.</figcaption></figure>
+      <figure><img src="images/projects/Landing/editorial/screen-10-write-vouch.png" width="484" height="1047" alt="" loading="lazy"><figcaption><b>Write a vouch</b>Two signed lines that become the next junior’s trust.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 07 Design decisions, annotated -->
+<section class="annots sec" id="decisions">
+  <div class="wrap">
+    <div class="label rv"><p><b>07</b><span>Design decisions, annotated</span></p><div class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <h2 class="h2 rv">Every component has a job,<br><span class="m">and a reason it’s there</span></h2>
+    <p class="intro-p rv">Five screens where the key decisions live: the clock on Home, the cold start, the Honest Ten, the tradeoff and the vouch loop. Each callout ties a component back to a design principle.</p>
+<article class="annot" style="--n:6" data-annot>
+  <div class="annot-sticky"><div class="annot-stage" style="--h:966.33">
+    <h3 class="annot-title">03 · Home: Shortlist</h3>
+    <p class="annot-job">Job: show what to act on today, and what waiting costs.</p>
+    <img class="annot-phone" src="images/projects/Landing/editorial/annot-03-home.png" width="850" height="1637" alt="Home: Shortlist screen, annotated" loading="lazy">
+    <div class="co co-l" data-n="1" style="--x:69.33;--y:208.87;--lx:390;--ly:220.13;--lw:85.8;--dx:471.47;--dy:215.8">
+      <span class="co-line" aria-hidden="true"></span><span class="co-dot" aria-hidden="true"></span>
+      <div class="co-box"><p class="co-head"><b>1</b>Greeting + day count</p><ul><li>Personal, and keeps the clock present</li><li>Search, and a bell for owner replies and new vouches</li></ul></div>
+    </div>
+    <div class="co co-r" data-n="2" style="--x:866.67;--y:279.5;--lx:772.2;--ly:290.77;--lw:85.8;--dx:767.87;--dy:286.43">
+      <span class="co-line" aria-hidden="true"></span><span class="co-dot" aria-hidden="true"></span>
+      <div class="co-box"><p class="co-head"><b>2</b>Runway card (from the wallet card)</p><ul><li>The “balance” is your hotel runway</li><li>Black = money</li><li>Extend, Visits, More: the common next steps</li></ul></div>
+    </div>
+    <div class="co co-l" data-n="3" style="--x:69.33;--y:383.07;--lx:390;--ly:394.33;--lw:85.8;--dx:471.47;--dy:390">
+      <span class="co-line" aria-hidden="true"></span><span class="co-dot" aria-hidden="true"></span>
+      <div class="co-box"><p class="co-head"><b>3</b>Vouch banner (from the promo banner)</p><ul><li>The strongest trust signal, not an ad</li><li>One tap opens the vouched flat</li></ul></div>
+    </div>
+    <div class="co co-r" data-n="4" style="--x:866.67;--y:543.4;--lx:772.2;--ly:554.67;--lw:85.8;--dx:767.87;--dy:550.33">
+      <span class="co-line" aria-hidden="true"></span><span class="co-dot" aria-hidden="true"></span>
+      <div class="co-box"><p class="co-head"><b>4</b>Areas near campus</p><ul><li>Commute before price: the cost students miss</li><li>Adapted from “Popular services”</li></ul></div>
+    </div>
+    <div class="co co-l" data-n="5" style="--x:69.33;--y:693.33;--lx:390;--ly:704.6;--lw:85.8;--dx:471.47;--dy:700.27">
+      <span class="co-line" aria-hidden="true"></span><span class="co-dot" aria-hidden="true"></span>
+      <div class="co-box"><p class="co-head"><b>5</b>Shortlist cards</p><ul><li>Shield + vouch count replaces stars</li><li>0 vouches is shown honestly</li><li>Black + adds to your shortlist</li></ul></div>
+    </div>
+    <div class="co co-r" data-n="6" style="--x:866.67;--y:829.4;--lx:793;--ly:840.67;--lw:65;--dx:788.67;--dy:836.33">
+      <span class="co-line" aria-hidden="true"></span><span class="co-dot" aria-hidden="true"></span>
+      <div class="co-box"><p class="co-head"><b>6</b>Tab bar</p><ul><li>4 jobs: decide, trust, see, manage</li><li>Lime square marks where you are</li></ul></div>
+    </div>
+  </div></div>
+</article>
+
+<article class="annot" style="--n:6" data-annot>
+  <div class="annot-sticky"><div class="annot-stage" style="--h:953.33">
+    <h3 class="annot-title">05 · Vouched: Empty network</h3>
+    <p class="annot-job">Job: handle the cold start honestly.</p>
+    <img class="annot-phone" src="images/projects/Landing/editorial/annot-05-empty.png" width="850" height="1637" alt="Vouched: Empty network screen, annotated" loading="lazy">
+    <div class="co co-l" data-n="1" style="--x:69.33;--y:272.13;--lx:390;--ly:283.4;--lw:85.8;--dx:471.47;--dy:279.07">
+      <span class="co-line" aria-hidden="true"></span><span class="co-dot" aria-hidden="true"></span>
+      <div class="co-box"><p class="co-head"><b>1</b>Honest counts</p><ul><li>0 from your circles, 29 city-wide</li></ul></div>
+    </div>
+    <div class="co co-r" data-n="2" style="--x:866.67;--y:378.73;--lx:676;--ly:390;--lw:182;--dx:671.67;--dy:385.67">
+      <span class="co-line" aria-hidden="true"></span><span class="co-dot" aria-hidden="true"></span>
+      <div class="co-box"><p class="co-head"><b>2</b>Soft illustration</p><ul><li>Empty, not broken: avoids an error feel</li></ul></div>
+    </div>
+    <div class="co co-l" data-n="3" style="--x:69.33;--y:466.27;--lx:390;--ly:477.53;--lw:106.6;--dx:492.27;--dy:473.2">
+      <span class="co-line" aria-hidden="true"></span><span class="co-dot" aria-hidden="true"></span>
+      <div class="co-box"><p class="co-head"><b>3</b>Admit the gap</p><ul><li>“A weaker signal, but an honest one”</li><li>Never fakes trust</li></ul></div>
+    </div>
+    <div class="co co-r" data-n="4" style="--x:866.67;--y:590.2;--lx:751.4;--ly:601.47;--lw:106.6;--dx:747.07;--dy:597.13">
+      <span class="co-line" aria-hidden="true"></span><span class="co-dot" aria-hidden="true"></span>
+      <div class="co-box"><p class="co-head"><b>4</b>Show the wider pool</p><ul><li>The useful way forward, right now</li></ul></div>
+    </div>
+    <div class="co co-l" data-n="5" style="--x:69.33;--y:650.87;--lx:390;--ly:662.13;--lw:106.6;--dx:492.27;--dy:657.8">
+      <span class="co-line" aria-hidden="true"></span><span class="co-dot" aria-hidden="true"></span>
+      <div class="co-box"><p class="co-head"><b>5</b>Invite a senior</p><ul><li>Grows the network for every junior after you</li></ul></div>
+    </div>
+    <div class="co co-r" data-n="6" style="--x:866.67;--y:748.8;--lx:772.2;--ly:760.07;--lw:85.8;--dx:767.87;--dy:755.73">
+      <span class="co-line" aria-hidden="true"></span><span class="co-dot" aria-hidden="true"></span>
+      <div class="co-box"><p class="co-head"><b>6</b>WhatsApp note</p><ul><li>Research: seniors already give this advice</li><li>A vouch captures it in 30 seconds</li></ul></div>
+    </div>
+  </div></div>
+</article>
+
+<article class="annot" style="--n:6" data-annot>
+  <div class="annot-sticky"><div class="annot-stage" style="--h:962.87">
+    <h3 class="annot-title">06 · Listing: The Honest Ten</h3>
+    <p class="annot-job">Job: the facts you need before messaging an owner.</p>
+    <img class="annot-phone" src="images/projects/Landing/editorial/annot-06-listing.png" width="850" height="1637" alt="Listing: The Honest Ten screen, annotated" loading="lazy">
+    <div class="co co-l" data-n="1" style="--x:69.33;--y:205.4;--lx:390;--ly:216.67;--lw:85.8;--dx:471.47;--dy:212.33">
+      <span class="co-line" aria-hidden="true"></span><span class="co-dot" aria-hidden="true"></span>
+      <div class="co-box"><p class="co-head"><b>1</b>Photo + actions</p><ul><li>Photo first, like familiar listing pages</li><li>Share: students send flats to family</li></ul></div>
+    </div>
+    <div class="co co-r" data-n="2" style="--x:866.67;--y:419.47;--lx:772.2;--ly:430.73;--lw:85.8;--dx:767.87;--dy:426.4">
+      <span class="co-line" aria-hidden="true"></span><span class="co-dot" aria-hidden="true"></span>
+      <div class="co-box"><p class="co-head"><b>2</b>Vouched pill</p><ul><li>Trust signal right at the top</li></ul></div>
+    </div>
+    <div class="co co-l" data-n="3" style="--x:69.33;--y:485.33;--lx:390;--ly:496.6;--lw:85.8;--dx:471.47;--dy:492.27">
+      <span class="co-line" aria-hidden="true"></span><span class="co-dot" aria-hidden="true"></span>
+      <div class="co-box"><p class="co-head"><b>3</b>Rent + “Accepts bachelors”</p><ul><li>Answers the biggest hidden filter next to price</li></ul></div>
+    </div>
+    <div class="co co-r" data-n="4" style="--x:866.67;--y:626.6;--lx:772.2;--ly:637.87;--lw:85.8;--dx:767.87;--dy:633.53">
+      <span class="co-line" aria-hidden="true"></span><span class="co-dot" aria-hidden="true"></span>
+      <div class="co-box"><p class="co-head"><b>4</b>Honest Ten with source tags</p><ul><li>Every fact says who said it</li><li>Calculated, Tenant or Owner</li><li>Answers “who checked this?”</li></ul></div>
+    </div>
+    <div class="co co-l" data-n="5" style="--x:69.33;--y:760.93;--lx:390;--ly:772.2;--lw:85.8;--dx:471.47;--dy:767.87">
+      <span class="co-line" aria-hidden="true"></span><span class="co-dot" aria-hidden="true"></span>
+      <div class="co-box"><p class="co-head"><b>5</b>Vouch quote</p><ul><li>The human line, right before deciding</li></ul></div>
+    </div>
+    <div class="co co-r" data-n="6" style="--x:866.67;--y:825.93;--lx:793;--ly:837.2;--lw:65;--dx:788.67;--dy:832.87">
+      <span class="co-line" aria-hidden="true"></span><span class="co-dot" aria-hidden="true"></span>
+      <div class="co-box"><p class="co-head"><b>6</b>Sticky actions</p><ul><li>Book a visit is primary: the usual next step</li><li>Compare leads to the decision</li></ul></div>
+    </div>
+  </div></div>
+</article>
+
+<article class="annot" style="--n:6" data-annot>
+  <div class="annot-sticky"><div class="annot-stage" style="--h:953.33">
+    <h3 class="annot-title">08 · Decision: Two finalists</h3>
+    <p class="annot-job">Job: make the tradeoff explicit, then commit.</p>
+    <img class="annot-phone" src="images/projects/Landing/editorial/annot-08-decision.png" width="850" height="1637" alt="Decision: Two finalists screen, annotated" loading="lazy">
+    <div class="co co-r" data-n="1" style="--x:866.67;--y:208.87;--lx:772.2;--ly:220.13;--lw:85.8;--dx:767.87;--dy:215.8">
+      <span class="co-line" aria-hidden="true"></span><span class="co-dot" aria-hidden="true"></span>
+      <div class="co-box"><p class="co-head"><b>1</b>Clock chip</p><ul><li>Runway stays visible at the hardest moment</li></ul></div>
+    </div>
+    <div class="co co-l" data-n="2" style="--x:69.33;--y:279.5;--lx:390;--ly:290.77;--lw:85.8;--dx:471.47;--dy:286.43">
+      <span class="co-line" aria-hidden="true"></span><span class="co-dot" aria-hidden="true"></span>
+      <div class="co-box"><p class="co-head"><b>2</b>“One has to go”</p><ul><li>Forces a decision, ends endless browsing</li></ul></div>
+    </div>
+    <div class="co co-l" data-n="3" style="--x:69.33;--y:383.07;--lx:390;--ly:394.33;--lw:85.8;--dx:471.47;--dy:390">
+      <span class="co-line" aria-hidden="true"></span><span class="co-dot" aria-hidden="true"></span>
+      <div class="co-box"><p class="co-head"><b>3</b>Side-by-side finalists</p><ul><li>✓ / ✕ facts compare directly</li><li>Lime border marks your pick</li></ul></div>
+    </div>
+    <div class="co co-r" data-n="4" style="--x:866.67;--y:589.33;--lx:762.67;--ly:600.6;--lw:95.33;--dx:758.33;--dy:596.27">
+      <span class="co-line" aria-hidden="true"></span><span class="co-dot" aria-hidden="true"></span>
+      <div class="co-box"><p class="co-head"><b>4</b>“You give up”</p><ul><li>Names the loss on each option</li></ul></div>
+    </div>
+    <div class="co co-l" data-n="5" style="--x:69.33;--y:693.77;--lx:390;--ly:705.03;--lw:85.8;--dx:471.47;--dy:700.7">
+      <span class="co-line" aria-hidden="true"></span><span class="co-dot" aria-hidden="true"></span>
+      <div class="co-box"><p class="co-head"><b>5</b>What you’re choosing</p><ul><li>The tradeoff in one sentence you can defend</li></ul></div>
+    </div>
+    <div class="co co-r" data-n="6" style="--x:866.67;--y:812.07;--lx:765.27;--ly:823.33;--lw:92.73;--dx:760.93;--dy:819">
+      <span class="co-line" aria-hidden="true"></span><span class="co-dot" aria-hidden="true"></span>
+      <div class="co-box"><p class="co-head"><b>6</b>Lock in + pass it on</p><ul><li>Commit with one tap</li><li>The runner-up can go to a friend</li></ul></div>
+    </div>
+  </div></div>
+</article>
+
+<article class="annot" style="--n:7" data-annot>
+  <div class="annot-sticky"><div class="annot-stage" style="--h:953.33">
+    <h3 class="annot-title">10 · Write a vouch</h3>
+    <p class="annot-job">Job: turn every tenant who leaves into trust for the next junior.</p>
+    <img class="annot-phone" src="images/projects/Landing/editorial/annot-10-vouch.png" width="850" height="1637" alt="Write a vouch screen, annotated" loading="lazy">
+    <div class="co co-l" data-n="1" style="--x:69.33;--y:274.73;--lx:390;--ly:286;--lw:85.8;--dx:471.47;--dy:281.67">
+      <span class="co-line" aria-hidden="true"></span><span class="co-dot" aria-hidden="true"></span>
+      <div class="co-box"><p class="co-head"><b>1</b>Which flat</p><ul><li>Confirms what you’re vouching for</li></ul></div>
+    </div>
+    <div class="co co-r" data-n="2" style="--x:866.67;--y:352.3;--lx:772.2;--ly:363.57;--lw:85.8;--dx:767.87;--dy:359.23">
+      <span class="co-line" aria-hidden="true"></span><span class="co-dot" aria-hidden="true"></span>
+      <div class="co-box"><p class="co-head"><b>2</b>A human question, not stars</p><ul><li>Yes, caveats or no: easier to answer honestly</li></ul></div>
+    </div>
+    <div class="co co-l" data-n="3" style="--x:69.33;--y:450.67;--lx:390;--ly:461.93;--lw:85.8;--dx:471.47;--dy:457.6">
+      <span class="co-line" aria-hidden="true"></span><span class="co-dot" aria-hidden="true"></span>
+      <div class="co-box"><p class="co-head"><b>3</b>Quick-fact chips</p><ul><li>Tap instead of type</li><li>Feeds the Honest Ten as Tenant facts</li></ul></div>
+    </div>
+    <div class="co co-r" data-n="4" style="--x:866.67;--y:607.53;--lx:772.2;--ly:618.8;--lw:85.8;--dx:767.87;--dy:614.47">
+      <span class="co-line" aria-hidden="true"></span><span class="co-dot" aria-hidden="true"></span>
+      <div class="co-box"><p class="co-head"><b>4</b>Two lines, 160 characters</p><ul><li>Short vouches people actually read</li></ul></div>
+    </div>
+    <div class="co co-l" data-n="5" style="--x:69.33;--y:698.97;--lx:390;--ly:710.23;--lw:85.8;--dx:471.47;--dy:705.9">
+      <span class="co-line" aria-hidden="true"></span><span class="co-dot" aria-hidden="true"></span>
+      <div class="co-box"><p class="co-head"><b>5</b>Signed vouch</p><ul><li>Name + batch = accountability</li></ul></div>
+    </div>
+    <div class="co co-r" data-n="6" style="--x:866.67;--y:737.97;--lx:754;--ly:749.23;--lw:104;--dx:749.67;--dy:744.9">
+      <span class="co-line" aria-hidden="true"></span><span class="co-dot" aria-hidden="true"></span>
+      <div class="co-box"><p class="co-head"><b>6</b>The no-stars promise</p><ul><li>States the principle at the moment it matters</li></ul></div>
+    </div>
+    <div class="co co-l" data-n="7" style="--x:69.33;--y:819;--lx:390;--ly:830.27;--lw:92.73;--dx:478.4;--dy:825.93">
+      <span class="co-line" aria-hidden="true"></span><span class="co-dot" aria-hidden="true"></span>
+      <div class="co-box"><p class="co-head"><b>7</b>Post vouch</p><ul><li>One clear commit action</li></ul></div>
+    </div>
+  </div></div>
+</article>
+  </div>
+</section>
+
+<!-- 08 Closing -->
+<section class="closing">
+  <div class="wrap">
+    <h2 class="rv">Thanks for reading.</h2>
+    <p class="rv" style="--d:1">Landing · UX/UI case study · 2026</p>
+    <div class="end rv" style="--d:2"><a href="/" data-home>← All projects</a><a href="#prototype">Try the prototype again</a></div>
+  </div>
+</section>
+</main>
+
+<script>
+// Return visitors to the bento page when that's where they came from.
+(()=>{let h=null;try{h=sessionStorage.getItem('portfolioHome')}catch(e){}if(!h)return;
+  document.querySelectorAll('a[href="/"]').forEach(a=>a.setAttribute('href',h));})();
+</script>
+<script>
+(()=>{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+  const root = document.documentElement;
+
+  // one-shot reveals
+  const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.rv').forEach(el=> reduce ? el.classList.add('in') : io.observe(el));
+
+  // split statement into words (keeps the green "Day 4." span)
+  document.querySelectorAll('[data-fx="words"]').forEach(el=>{
+    const walk = node => [...node.childNodes].forEach(n=>{
+      if(n.nodeType===3){
+        const frag=document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(t=>{
+          if(!t) return;
+          if(/^\s+$/.test(t)) frag.append(t);
+          else { const s=document.createElement('span'); s.className='w'; s.textContent=t; frag.append(s); }
+        });
+        n.replaceWith(frag);
+      } else if(n.nodeType===1) walk(n);
+    });
+    walk(el);
+    el._w=[...el.querySelectorAll('.w')];
+  });
+
+  // runway tick strips: 84 ticks, the first N fill as you scroll
+  document.querySelectorAll('[data-fx="ticks"]').forEach(el=>{
+    for(let i=0;i<84;i++) el.append(document.createElement('i'));
+    el._t=[...el.children];
+  });
+
+  // live prototype: load the iframe when it is close to the viewport
+  const dev=document.getElementById('device'), fr=dev.querySelector('iframe');
+  new IntersectionObserver((es,o)=>{ if(es[0].isIntersecting){ fr.src=fr.dataset.src; o.disconnect(); } },{rootMargin:'600px 0px'}).observe(dev);
+  fr.addEventListener('load',()=>{ if(fr.src) setTimeout(()=>dev.classList.add('ready'),3500); });
+
+  const fmt=(el,v)=>{
+    const n=Math.round(v);
+    el.textContent=(el.dataset.pre||'')+(el.hasAttribute('data-comma')?n.toLocaleString('en-IN'):n)+(el.dataset.suf||'');
+  };
+
+  const fx={
+    words(el,p){ const w=el._w, lit=p*(w.length+3); w.forEach((s,i)=>s.style.opacity=(.16+.84*clamp(lit-i)).toFixed(3)); },
+    ticks(el,p){ const want=+el.dataset.lit, on=Math.round(clamp(p*1.25)*want); el._t.forEach((t,i)=>t.classList.toggle('lit',i<on)); },
+    count(el,p){ const from=+(el.dataset.from||0), to=+el.dataset.to, e=1-Math.pow(1-clamp(p*1.4),3); fmt(el,from+(to-from)*e); },
+    stages(el,p){ [...el.children].forEach((s,i)=>s.classList.toggle('on',p>i/3+.02)); },
+    annot(el,p){ const cs=el._c, n=cs.length; cs.forEach((c,i)=>c.classList.toggle('on',p>=(i/n)*.9+.02)); if(el._k) el._k.textContent=Math.min(n,cs.filter(c=>c.classList.contains('on')).length)+' / '+n; }
+  };
+
+  // annotated blocks: callouts appear one by one while the phone stays pinned
+  document.querySelectorAll('[data-annot]').forEach(el=>{
+    el.dataset.p='sticky'; el.dataset.fx='annot';
+    el._c=[...el.querySelectorAll('.co')].sort((a,b)=>a.dataset.n-b.dataset.n);
+    const k=document.createElement('span'); k.className='annot-count'; k.setAttribute('aria-hidden','true');
+    el.querySelector('.annot-stage').append(k); el._k=k;
+  });
+
+  const items=[...document.querySelectorAll('[data-p]')];
+  const small=()=>innerWidth<=900;
+
+  function progress(el){
+    const r=el.getBoundingClientRect(), h=innerHeight, m=el.dataset.p;
+    if(m==='sticky') return small()? clamp((h*.85-r.top)/(h*.6)) : clamp(-r.top/Math.max(1,r.height-h));
+    if(m==='pass')   return clamp(-r.top/Math.max(1,r.height));              // 0 at top, 1 when scrolled past
+    if(m==='read')   return clamp((h*.92-r.top)/(h*.6));                     // fills while it travels up the screen
+    return clamp((h-r.top)/(h*.55));                                          // 'in'
+  }
+
+  let ticking=false;
+  function frame(){
+    ticking=false;
+    const h=innerHeight;
+    for(const el of items){
+      const r=el.getBoundingClientRect();
+      if(r.bottom<-h || r.top>h*2) continue;
+      const p=reduce?1:progress(el);
+      el.style.setProperty('--p',p.toFixed(4));
+      const f=fx[el.dataset.fx]; if(f) f(el,p);
+    }
+    const max=document.documentElement.scrollHeight-h;
+    root.style.setProperty('--read',(max>0?scrollY/max:0).toFixed(4));
+    // highlight current section in the nav
+    let cur=null; document.querySelectorAll('main section[id]').forEach(s=>{ if(s.getBoundingClientRect().top<h*.4) cur=s.id; });
+    document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));
+  }
+  const req=()=>{ if(!ticking){ ticking=true; requestAnimationFrame(frame); } };
+  addEventListener('scroll',req,{passive:true}); addEventListener('resize',req);
+  frame();
+})();
+</script>
+</body>
+</html>

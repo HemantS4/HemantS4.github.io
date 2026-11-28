@@ -6,6 +6,7 @@ import { BASE_URL } from './schema.js'
 /** @type {Project} */
 export const project = {
     id: 'neurosense',
+    isHidden: true,
     title: 'NeuroCompass',
     category: 'Wearable Technology & UX Research',
     year: '2025',

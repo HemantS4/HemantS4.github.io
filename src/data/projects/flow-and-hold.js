@@ -6,6 +6,7 @@ import { BASE_URL } from './schema.js'
 /** @type {Project} */
 export const project = {
     id: 'flow-and-hold',
+    isHidden: true,
     title: 'Flow & Hold',
     category: 'Card Game Design',
     year: '2025',

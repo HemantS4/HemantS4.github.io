@@ -21,6 +21,11 @@ export default defineConfig({
     target: 'es2015', // Target modern browsers for better optimization
     cssCodeSplit: true,
     rollupOptions: {
+      // Multi-page: the classic site (index.html) and the bento portfolio.
+      input: {
+        main: 'index.html',
+        bento: 'bento.html',
+      },
       output: {
         manualChunks: {
           'three': ['three'],

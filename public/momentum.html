@@ -408,13 +408,16 @@ document.addEventListener('DOMContentLoaded', async function() {
           var href = a.getAttribute('href');
           var text = (a.textContent || '').trim();
           if (href === '#' && text.indexOf('Back to Portfolio') === 0) {
-            a.setAttribute('href', '/');
+            var home = '/'; try { home = sessionStorage.getItem('portfolioHome') || '/'; } catch (e) {} a.setAttribute('href', home);
           } else if (href === '#' && text.indexOf('←') === 0) {
             a.setAttribute('href', '/project/nmt-app');
             var prevLabel = a.children[1];
             if (prevLabel && prevLabel.textContent.trim() !== 'App for NMT') prevLabel.textContent = 'App for NMT';
           } else if (href === '#' && text.indexOf('Next') === 0) {
-            a.setAttribute('href', '/project/flow-and-hold');
+            a.setAttribute('href', '/pico-play.html');
+            // Flow & Hold is hidden; relabel the next-project link.
+            var tw = document.createTreeWalker(a, NodeFilter.SHOW_TEXT), tn;
+            while ((tn = tw.nextNode())) { if (tn.nodeValue.trim() === 'Flow & Hold') tn.nodeValue = tn.nodeValue.replace('Flow & Hold', 'Pico Play'); }
           } else if (href && href.indexOf('HemantS4.github.io/public/') !== -1) {
             a.setAttribute('href', href.replace('HemantS4.github.io/public/', './'));
           }

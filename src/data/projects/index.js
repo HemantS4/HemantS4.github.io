@@ -5,6 +5,7 @@
 // To hide a project from the Projects grid without removing it,
 // set `isHidden: true` on the project object.
 
+import { project as critic        } from './critic.js'
 import { project as nmt_app       } from './nmt-app.js'
 import { project as ozhukku       } from './ozhukku.js'
 import { project as introsense    } from './introsense.js'
@@ -20,15 +21,16 @@ import { project as artwork       } from './artwork.js'
 
 /** @type {Project[]} */
 export const projectsData = [
-  ozhukku,
-  introsense,
+  critic,
   landing,
+  ozhukku,
+  dp2_motor_play,
   nmt_app,
+  introsense,
   neurosense,
   ammo_batics,
   flow_and_hold,
   moti,
-  dp2_motor_play,
   artwork,
 ]
 

@@ -72,43 +72,13 @@
   border-radius: 2px;
 }
 
-/* Back Button */
-/* Back to Portfolio — matches standalone HTML project pages:
-   amber bullet + label, no capsule, no shadow. */
+/* Back Button: position only; the look comes from the shared .hs-back
+   style (src/styles/back-cta.css), same as the case-study pages. */
 .back-button {
   position: fixed;
   top: calc(var(--topnav-height) + 1rem);
   left: clamp(1rem, 3vw, 2rem);
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: #141414;
-  text-decoration: none;
-  font-family: var(--font-handwrite);
-  font-size: 1.35rem;
-  font-weight: 700;
-  padding: 0.35rem 0.6rem;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
   z-index: 90;
-  transition: transform 0.2s ease;
-}
-
-.back-button::before {
-  content: '←';
-  font-size: 1.5rem;
-  line-height: 1;
-}
-
-.back-button-bullet {
-  display: none;
-}
-
-.back-button:hover {
-  color: #141414;
-  transform: translate(-3px, -1px) rotate(-1deg);
 }
 
 /* Hero Section — sketch style */
@@ -988,12 +958,6 @@
   .back-button {
     top: calc(64px + 0.5rem);
     left: 0.75rem;
-    font-size: 0.85rem;
-    padding: 0.5rem 1rem;
-  }
-
-  .back-button:hover {
-    transform: translateX(-5px);
   }
 
   .project-title-large {

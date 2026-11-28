@@ -4,6 +4,7 @@ import { getProjectById, getAdjacentProjects } from '../data/projectsData'
 import Sidebar from './Sidebar'
 import { BarChart, ProgressBars, StatsGrid, DonutChart } from './ResearchCharts'
 import styles from '../styles/ProjectDetail.module.css'
+import '../styles/back-cta.css'
 
 export default function ProjectDetail() {
   const { projectId } = useParams()
@@ -122,10 +123,20 @@ export default function ProjectDetail() {
       {/* Back to Portfolio — matches the standalone HTML project pages
           (pico-play, momentum, flow-and-hold): amber bullet + label,
           no capsule background. */}
-      <Link to="/" className={styles.backButton}>
-        <span className={styles.backButtonBullet} aria-hidden="true"></span>
-        Back to Portfolio
-      </Link>
+      {(() => {
+        // Visitors who came from the bento page go back there.
+        let home = null
+        try { home = sessionStorage.getItem('portfolioHome') } catch (e) {}
+        return home ? (
+          <a href={home} className={`hs-back ${styles.backButton}`}>
+            <b><span>HS</span></b><span><i aria-hidden="true">←</i><em>Back to<span className="hs-long">&nbsp;portfolio</span></em></span>
+          </a>
+        ) : (
+          <Link to="/" className={`hs-back ${styles.backButton}`}>
+            <b><span>HS</span></b><span><i aria-hidden="true">←</i><em>Back to<span className="hs-long">&nbsp;portfolio</span></em></span>
+          </Link>
+        )
+      })()}
 
       <div className={styles.projectDetail}>
         {/* Single Scrollable Container */}
