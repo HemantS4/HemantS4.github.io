@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Critic Case Study</title>
-<meta name="description" content="Critic: an AI design critic that questions a preclinical experiment before it runs. UX research and design case study by Hemant Sharma.">
+<meta name="description" content="Critic: an AI design critic that reads the research behind your hypothesis and questions a statistical study before it runs. UX research and design case study by Hemant Sharma.">
 <meta property="og:image" content="/images/projects/critic/hero-dashboard.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -229,6 +229,89 @@ a{color:inherit}
 .closing .end{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:48px}
 .closing .end a{font:500 15px/1 var(--f);background:#fff;padding:13px 18px;border-radius:99px;text-decoration:none}
 
+/* citations */
+.cite{display:inline-flex;align-items:center;gap:6px;border:1px solid #d6ddd2;background:#fff;color:#3f4a3e;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.cite::before{content:"";flex:none;width:8px;height:10px;border:1.5px solid currentColor;border-radius:2px}
+.cites{display:flex;flex-wrap:wrap;gap:6px}
+
+/* grounded in research */
+.example{display:grid;grid-template-columns:340px minmax(0,1fr);gap:48px;background:var(--ink);color:#fff;border-radius:28px;padding:40px;margin-top:16px}
+.example .k,.trust .k{font-size:12px;font-weight:600;letter-spacing:.08em}
+.example .k{color:var(--sage2)}
+.example .sub{font-size:14px;color:#bdbdbd;margin-top:14px}
+.example .hy{font-size:26px;line-height:1.35;letter-spacing:-.01em;font-weight:500;margin:10px 0 14px}
+.example .note{color:#bdbdbd;font-size:13px;line-height:1.55;margin-top:14px}
+.example .cite{background:#2e322e;border-color:#4a524a;color:#e6ece1}
+.qa{list-style:none;margin-top:6px}
+.qa li{border-top:1px solid #3a3a3a;padding:16px 0 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center}
+.qa b{grid-column:1 / -1;font-weight:600;font-size:16px}
+.qa span{font-size:14px;color:#c9c9c9}
+.trust{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:48px;align-items:center;background:linear-gradient(180deg,#cbd6c5,#edefea);border-radius:28px;padding:40px;margin-top:16px}
+.trust .k{color:#5e6e5f}
+.trust .tt{font-size:22px;line-height:1.35;font-weight:500;margin-top:14px;letter-spacing:-.01em}
+.rules{list-style:none;margin-top:18px}
+.rules li{border-top:1px solid #c3cdbe;padding:12px 0;display:grid;grid-template-columns:32px minmax(0,1fr)}
+.rules i{font-style:normal;font-weight:600;font-size:13px;color:#7f8f80}
+.rules b{display:block;font-weight:600;font-size:15px}.rules span{font-size:14px;color:#3e4a3c}
+.cards2{display:grid;gap:12px}
+@media (max-width:900px){.example,.trust{grid-template-columns:1fr}.trust .cards2{max-width:380px}}
+
+/* interviews */
+.iv{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}
+.iv .card{padding:32px}
+.iv .tag{display:inline-block;background:var(--sage);border-radius:99px;padding:4px 10px;font-size:12px;font-weight:600}
+.iv .card.dark .tag{background:#3a3f3a;color:#fff}
+.iv .card h3{font-size:26px;margin-top:16px}
+.iv .k{font-size:12px;font-weight:600;letter-spacing:.08em;color:#7f8f80;margin-top:22px}
+.iv .card.dark .k{color:var(--sage2)}
+.iv ul{list-style:none;margin-top:6px}
+.iv li{border-top:1px solid #ececec;padding:9px 0;font-size:15px;font-weight:500}
+.iv .card.dark li{border-color:#3a3a3a}
+.iv .st{display:inline-block;margin-top:18px;background:#f2e3c9;color:#8a5a12;border-radius:99px;padding:5px 10px;font-size:12px;font-weight:600}
+.iv .card.dark .st{background:#2e322e;color:var(--sage2)}
+@media (max-width:860px){.iv{grid-template-columns:1fr}}
+
+/* question bank */
+.qb .grow{grid-template-columns:1fr 1.5fr 1.6fr 1.2fr;font-size:15px}
+.qb .grow.alt{background:#f7f8f5;box-shadow:inset 0 0 0 1px #e1e6dd}
+.qb .grow b{display:block;font-size:16px}
+.tag{display:inline-block;margin-top:6px;border-radius:99px;padding:2px 8px;font-size:11px;font-weight:600;background:var(--sage);color:#3f4a3e}
+.tag.c{background:#ececec}.tag.s{background:#e7e2ee;color:#5a4a73}
+.qb .grow span:last-child{color:inherit}
+
+/* design features */
+.always{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--ink);color:#fff;border-radius:22px;padding:22px 26px;margin-top:40px}
+.always b{font-weight:600;font-size:16px;width:250px}
+.ch{display:inline-block;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:600;background:#fff}
+.always .ch{background:#3a3f3a;color:#fff}
+.feat{display:grid;gap:10px;margin-top:10px}
+.frow{display:grid;grid-template-columns:250px minmax(0,1fr) auto;gap:24px;align-items:center;background:#fff;border-radius:20px;padding:16px 26px}
+.frow.on{background:var(--sage)}
+.frow b{font-weight:600;font-size:15px}
+.frow .adds{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.frow .adds i{font-style:normal;font-weight:600;color:#7f8f80}
+.frow:not(.on) .ch{background:#f1f3ef}
+.frow .yes{border-radius:99px;padding:5px 10px;font-size:12px;font-weight:600;background:#f1f3ef;color:#8e8e8e;white-space:nowrap}
+.frow.on .yes{background:var(--ink);color:#fff}
+@media (max-width:860px){.frow{grid-template-columns:1fr;gap:10px}.always b{width:100%}}
+
+/* failure states */
+.fails{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+.fail{background:#fff;border-radius:22px;padding:22px 24px 24px}
+.fail .fh{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.fail h3{font-weight:500;font-size:18px}
+.fail .r{background:var(--sage);border-radius:99px;padding:5px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.fail .say2{display:flex;gap:10px;margin-top:14px}
+.fail .orb{flex:none;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle,#fff 0,#ddebc8 60%,#9fc27a 100%)}
+.fail .say2 p{background:#f3f3f1;border-radius:14px;padding:10px 14px;font-size:14.5px;line-height:1.5}
+@media (max-width:860px){.fails{grid-template-columns:1fr}}
+
+/* metrics groups */
+.mlab{font-size:13px;font-weight:600;letter-spacing:.08em;color:#7f8f80;margin-top:40px}
+.mlab + .five,.mlab + .three-m{margin-top:16px}
+.three-m{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:860px){.three-m{grid-template-columns:1fr}}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 <link rel="stylesheet" href="/back-cta.css">
@@ -238,7 +321,7 @@ a{color:inherit}
 <header class="top">
   <a class="hs-back" href="/"><b><span>HS</span></b><span><i aria-hidden="true">←</i><em>Back to<span class="hs-long">&nbsp;portfolio</span></em></span></a>
   <nav class="nav" aria-label="Sections">
-    <a href="#prototype">Prototype</a><a href="#problem">Problem</a><a href="#solution">Solution</a><a href="#process">Process</a><a href="#persona">Persona</a><a href="#flow">Flow</a><a href="#screens">Screens</a><a href="#metrics">Metrics</a>
+    <a href="#prototype">Prototype</a><a href="#problem">Problem</a><a href="#solution">Solution</a><a href="#process">Process</a><a href="#persona">Persona</a><a href="#flow">Flow</a><a href="#questions">Questions</a><a href="#screens">Screens</a><a href="#metrics">Metrics</a>
   </nav>
 </header>
 
@@ -247,14 +330,14 @@ a{color:inherit}
 <section class="hero">
   <p class="water" aria-hidden="true">CRITIC</p>
   <div class="wrap">
-    <div class="mock" data-p="pass"><img src="images/projects/critic/hero-dashboard.png" width="2560" height="1692" alt="Critic's design health dashboard: a score of 78 with six design checks, a power explorer and a Critic insight"></div>
-    <h1 class="stmt words" data-p="read" data-fx="words">Critic is an <b>AI design critic</b> that questions a preclinical experiment <b>before it runs</b>, catching flawed designs while they are still cheap to fix.</h1>
+    <div class="mock" data-p="pass"><img src="images/projects/critic/hero-dashboard.png" width="2560" height="1602" alt="Critic's dashboard: design status showing 3 checks that need attention, eight design checks, a Critic insight with cited sources, and a power explorer with a pilot and a cautious effect size"></div>
+    <h1 class="stmt words" data-p="read" data-fx="words">Critic is an <b>AI design critic</b> that reads the research behind your hypothesis and questions a statistical study <b>before it runs</b>. Designed to generalise; validated first in lab biology.</h1>
     <div class="brand rv"><img src="images/projects/critic/brand.svg" width="52" height="52" alt=""><div><b>Critic</b><span>Designed for rigorous science</span></div></div>
     <div class="over">
       <div class="rv">
         <h2>Overview</h2>
-        <p>Critic is a web tool that reviews the design of animal and fly studies before they start. A researcher describes the study in plain words; Critic asks the follow-up questions a good statistician would ask, then shows a design health dashboard: what is solid, what is risky, and how to fix it.</p>
-        <p>I built it from my own five years in a biology lab, where one missing control could make a year of work meaningless.</p>
+        <p>Critic is a web tool that reviews the design of studies that end in a statistical test. You add the papers your hypothesis comes from and describe the study in plain words. Critic asks the follow-up questions a good statistician would ask, grounds every suggestion in a cited paper, and shows what is solid, what is risky, and how to fix it. It is designed to generalise across lab, field and evolution work, and will be validated first in lab biology.</p>
+        <p>It grew out of my five-year science degree, majoring in biology, and a year-long thesis in an evolutionary biology lab, where my hypothesis came from the literature and one missing control could have made a year of work meaningless.</p>
       </div>
       <div class="rv" style="--d:1">
         <h3>Project</h3>
@@ -282,16 +365,16 @@ a{color:inherit}
       <div class="vp">
         <div class="ph-load" aria-hidden="true"></div>
         <iframe title="Critic prototype (Figma)" loading="lazy" allowfullscreen
-          data-src="https://embed.figma.com/proto/36PU3ALCLPmLvIP8V3Mk0d/Critic?node-id=27-999&amp;starting-point-node-id=27-999&amp;scaling=scale-down&amp;content-scaling=fixed&amp;hide-ui=1&amp;embed-host=share"></iframe>
+          data-src="https://embed.figma.com/proto/36PU3ALCLPmLvIP8V3Mk0d/Critic?node-id=87-2043&amp;starting-point-node-id=87-2043&amp;scaling=scale-down&amp;content-scaling=fixed&amp;hide-ui=1&amp;embed-host=share"></iframe>
       </div>
     </div>
-    <div class="proto-foot"><span>Built in Figma with 4 screens, 2 overlays and 28 interactions.</span><a href="https://www.figma.com/proto/36PU3ALCLPmLvIP8V3Mk0d/Critic?node-id=27-999&amp;starting-point-node-id=27-999&amp;scaling=scale-down&amp;content-scaling=fixed" target="_blank" rel="noopener">Open full screen ↗</a></div>
+    <div class="proto-foot"><span>Built in Figma with 4 screens, 4 overlays and 35 interactions. Citations open their source cards.</span><a href="https://www.figma.com/proto/36PU3ALCLPmLvIP8V3Mk0d/Critic?node-id=87-2043&amp;starting-point-node-id=87-2043&amp;scaling=scale-down&amp;content-scaling=fixed" target="_blank" rel="noopener">Open full screen ↗</a></div>
     <div class="uses">
       <div class="use rv" style="--d:0"><span class="num">01</span><br><span class="pill">Before the study</span><h3>Fix a flagged issue</h3><p>Ananya opens her draft and sees an amber Independence check.</p>
-        <ol><li><i>1</i>Overview: tap the Independence check</li><li><i>2</i>Chat: Critic explains flies vs vials</li><li><i>3</i>Answer, then open the power explorer</li><li><i>4</i>Back on Overview to review power</li></ol></div>
-      <div class="use dark rv" style="--d:1"><span class="num">02</span><br><span class="pill">During the study</span><h3>Respond to new evidence</h3><p>Week 1 data contradicts the pilot effect size.</p>
-        <ol><li><i>1</i>Assumptions: Critic flags A2</li><li><i>2</i>Tap Revise A2</li><li><i>3</i>Choose 32 vials per group</li><li><i>4</i>Update design, return to Overview</li></ol></div>
-      <div class="use rv" style="--d:2"><span class="num">03</span><br><span class="pill">Hand-off</span><h3>Get PI sign-off</h3><p>The design is ready for the PI and the ethics committee.</p>
+        <ol><li><i>1</i>Overview: tap the Independence check</li><li><i>2</i>Chat: Critic explains flies vs vials</li><li><i>3</i>Tap a citation to see its exact source</li><li><i>4</i>Open the power explorer: pilot vs cautious</li></ol></div>
+      <div class="use dark rv" style="--d:1"><span class="num">02</span><br><span class="pill">During the study</span><h3>Respond to vial loss</h3><p>Block 1 of 4 loses more vials than planned.</p>
+        <ol><li><i>1</i>Assumptions: Critic flags A6, vial loss</li><li><i>2</i>Results stay sealed; only counts are checked</li><li><i>3</i>Tap Replace lost vials</li><li><i>4</i>Confirm your pre-set rule; it is logged</li></ol></div>
+      <div class="use rv" style="--d:2"><span class="num">03</span><br><span class="pill">Hand-off</span><h3>Get PI sign-off</h3><p>The design is ready for the PI and pre-registration.</p>
         <ol><li><i>1</i>Overview: Send for sign-off</li><li><i>2</i>Review checks, overrides, assumptions</li><li><i>3</i>Send to PI</li><li><i>4</i>Confirmation shows the open risk</li></ol></div>
     </div>
   </div>
@@ -321,7 +404,7 @@ a{color:inherit}
         <div class="big"><p class="n">03</p><p class="t">Friction</p></div>
         <div class="tl" style="background:#1c1c1c"></div>
         <div class="q"><p class="steps"><i>1</i><i>2</i><i style="background:#1c1c1c;color:#fff">3</i><span>paperwork</span></p>
-          <blockquote>“The design tool makes me draw my whole experiment as a diagram. I skip it and fill the ethics form from memory.”</blockquote>
+          <blockquote>“The design tool makes me draw my whole experiment as a diagram. I skip it and plan from memory.”</blockquote>
           <div class="who"><i aria-hidden="true"></i><div><b>MS student · cell biology</b><small>Illustrative quote</small></div></div></div>
       </div>
     </div>
@@ -332,12 +415,61 @@ a{color:inherit}
 <section class="sec sol" id="solution">
   <div class="wrap">
     <p class="label rv"><img src="images/projects/critic/dot.svg" width="18" height="18" alt="">The Solution</p>
-    <h2 class="h2 words" data-p="read" data-fx="words">An AI critic that interviews researchers about their study, then turns the answers into a <b>clear design health dashboard</b> before a single animal is used.</h2>
+    <h2 class="h2 words" data-p="read" data-fx="words">An AI critic that reads your papers, interviews you about your study, and turns the answers into a <b>clear, cited design review</b> before you collect a single data point.</h2>
     <p class="chip rv"><img src="images/projects/critic/mark.svg" width="28" height="28" alt="">Designed for rigorous science</p>
     <div class="three">
       <div class="card rv" style="--d:0"><span class="num">01</span><h3>Asks, not lists</h3><p>Critic opens with questions, and each follow-up depends on your last answer, like a statistician would.</p></div>
-      <div class="card sage rv" style="--d:1"><span class="num">02</span><h3>Shows its reasoning</h3><p>Every flag links back to the answer that triggered it, with a plain-language explanation and a fix.</p></div>
-      <div class="card rv" style="--d:2"><span class="num">03</span><h3>Never blocks</h3><p>You can override any flag with a reason. Overrides travel with the design to your PI and ethics committee.</p></div>
+      <div class="card sage rv" style="--d:1"><span class="num">02</span><h3>Cites its sources</h3><p>Every suggestion names the paper it comes from, shows the passage, and says how it applies to your study.</p></div>
+      <div class="card rv" style="--d:2"><span class="num">03</span><h3>Never blocks</h3><p>You can override any flag with a reason. Overrides travel with the design to your PI, and to an ethics committee where one applies.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03b Grounded in research -->
+<section class="sec living" id="grounded">
+  <div class="wrap">
+    <p class="label rv"><img src="images/projects/critic/dot.svg" width="18" height="18" alt="">Grounded in Research</p>
+    <h2 class="h2 rv">Every suggestion <b>names its source</b></h2>
+    <p class="lead rv">A hypothesis rarely comes from nowhere: it comes from papers. Critic starts there. You add the papers behind your hypothesis and any pilot data; Critic reads them, then asks questions aimed at one goal: designing a study that can show whether your hypothesis holds or fails. It is built for studies that end in a statistical test, starting with lab biology.</p>
+    <div class="four">
+      <div class="card rv" style="--d:0"><span class="num">01</span><h3>Your papers</h3><p>The papers your hypothesis comes from, plus pilot data or earlier results.</p></div>
+      <div class="card rv" style="--d:1"><span class="num">02</span><h3>Critic reads</h3><p>Pulls out the hypothesis, reported effect sizes, methods and known pitfalls.</p></div>
+      <div class="card rv" style="--d:2"><span class="num">03</span><h3>Critic asks</h3><p>Questions aimed at testing your hypothesis, not a generic checklist.</p></div>
+      <div class="card sage rv" style="--d:3"><span class="num">04</span><h3>Cited suggestions</h3><p>Each fix names its paper: one from your library, or a methods reference.</p></div>
+    </div>
+    <div class="example rv">
+      <div>
+        <p class="k">EXAMPLE FROM MY THESIS</p>
+        <p class="sub">My hypothesis, from the literature</p>
+        <p class="hy">“A mild pre-chill protects fruit flies’ climbing after a cold shock.”</p>
+        <span class="cite">Czajka &amp; Lee 1990 · J. Exp. Biol.</span>
+        <p class="note">The paper describes rapid cold hardening. My evolutionary biology thesis tested whether it protects locomotion; Critic helps design the test so the answer is trustworthy either way.</p>
+      </div>
+      <div>
+        <p style="font-weight:600;font-size:15px">What Critic would ask, and why</p>
+        <ul class="qa">
+          <li><b>What result would prove you wrong?</b><span>Why: a hypothesis has to be falsifiable before you choose a test.</span><span class="cite">Your papers</span></li>
+          <li><b>Does the pre-chill alone change climbing?</b><span>Why: without a pre-chill-only control you can’t separate protection from side effects.</span><span class="cite">ARRIVE 2.0</span></li>
+          <li><b>Is the vial or the fly your unit?</b><span>Why: flies sharing a vial aren’t independent; model the vial or average per vial.</span><span class="cite">Hurlbert 1984</span></li>
+          <li><b>How big an effect did past studies find, and what if it is smaller?</b><span>Why: it sets how many vials you need, and pilot effects are often inflated.</span><span class="cite">Albers &amp; Lakens 2018</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="trust rv">
+      <div>
+        <p class="k">HOW CITATIONS STAY TRUSTWORTHY</p>
+        <p class="tt">A citation chip alone can be invented. Tap any chip and Critic shows its working.</p>
+        <ul class="rules">
+          <li><i>01</i><div><b>Closed library</b><span>Critic only cites your uploaded papers or its vetted methods library. Never from memory.</span></div></li>
+          <li><i>02</i><div><b>Exact passage, and how it applies</b><span>Every citation shows the quoted passage and page, matched against the source, plus how it applies to your study.</span></div></li>
+          <li><i>03</i><div><b>Ranges, not points</b><span>Effect sizes show their confidence interval and an inflation warning, with a cautious alternative.</span></div></li>
+          <li><i>04</i><div><b>No source, no claim</b><span>If nothing supports a suggestion, Critic says so and suggests a statistician.</span></div></li>
+        </ul>
+      </div>
+      <div class="cards2">
+        <img src="images/projects/critic/source-methods.png" width="896" height="936" alt="Source card for Hurlbert 1984: the quoted passage on page 187, a note on how it applies to your vials, and a check that the quote matched the source" loading="lazy">
+        <img src="images/projects/critic/source-effect.png" width="896" height="898" alt="Source card for pilot.xlsx: d ≈ 0.9 with a 95% confidence interval of −0.4 to 2.2, and a warning that small pilots overestimate effects" loading="lazy">
+      </div>
     </div>
   </div>
 </section>
@@ -352,10 +484,29 @@ a{color:inherit}
       <div data-p="read" data-fx="rows">
         <div class="prow"><div class="ph"><b>1</b><span>Discovery</span></div><div><h3>Understanding the Problem</h3><p>Interviews with 8–10 researchers on how study designs get checked today, and by whom.</p></div></div>
         <div class="prow"><div class="ph"><b>2</b><span>Research</span></div><div><h3>Design Autopsy</h3><p>Tagging the flaws in 10–15 real study designs to build a seeded test set.</p></div></div>
-        <div class="prow"><div class="ph"><b>3</b><span>Strategy</span></div><div><h3>Defining the Critic</h3><p>Turning findings into a question bank and six design health checks.</p></div></div>
+        <div class="prow"><div class="ph"><b>3</b><span>Strategy</span></div><div><h3>Defining the Critic</h3><p>Turning findings into a question bank and design checks that adapt to the design’s features.</p></div></div>
         <div class="prow"><div class="ph"><b>4</b><span>Design</span></div><div><h3>Design</h3><p>Playing the AI over chat first, then designing the dashboard in Figma.</p></div></div>
-        <div class="prow"><div class="ph"><b>5</b><span>Delivery</span></div><div><h3>Testing like an Experiment</h3><p>Critic versus a checklist, counterbalanced, analysed with mixed models in R.</p></div></div>
+        <div class="prow"><div class="ph"><b>5</b><span>Delivery</span></div><div><h3>Testing like an Experiment</h3><p>Critic vs the NC3Rs EDA and a human statistician, then real outcomes over a term.</p></div></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04b Interviews -->
+<section class="sec" id="interviews">
+  <div class="wrap">
+    <p class="label rv"><img src="images/projects/critic/dot.svg" width="18" height="18" alt="">Interviews</p>
+    <h2 class="h2 rv">Two kinds of interviews <b>in this project</b></h2>
+    <p class="lead rv" style="font-size:18px;color:var(--text);margin-top:24px;max-width:900px;line-height:1.6">“Interview” means two different things here. One is my UX research with scientists. The other is the product itself: Critic interviews the researcher about their study.</p>
+    <div class="iv">
+      <div class="card rv"><span class="tag">UX research · me with scientists</span><h3>Research interviews</h3><p>8–10 semi-structured interviews, about 45 minutes each, with MS students, PhD students and postdocs running lab, field and evolution studies.</p>
+        <p class="k">WHAT I ASK</p><ul><li>“Walk me through the design of your last study.”</li><li>“Where did your hypothesis come from?”</li><li>“Who checked the design, and when?”</li><li>“What went wrong, and when did you find out?”</li></ul>
+        <p class="k">WHAT IT PRODUCES</p><p>Pain points, a journey map, and the first version of Critic’s question bank.</p>
+        <span class="st">Planned · quotes in this case study are illustrative</span></div>
+      <div class="card dark rv" style="--d:1"><span class="tag">The product · Critic with the researcher</span><h3>Critic’s interview</h3><p>The core interaction: an adaptive chat of about 12 questions that turns a hypothesis and a plain-language plan into a testable design.</p>
+        <p class="k">HOW IT WORKS</p><ul><li>Starts from your hypothesis and your papers</li><li>One question at a time, each tied to one design check</li><li>Every question says why it is being asked</li><li>Skip and “Not sure” stay visible as open risks</li></ul>
+        <p class="k">WHAT IT PRODUCES</p><p>The design checks, with a cited suggestion for every flag.</p>
+        <span class="st">Shown in the prototype</span></div>
     </div>
   </div>
 </section>
@@ -367,8 +518,8 @@ a{color:inherit}
     <h2 class="h2 rv">Understanding the people <b>behind the data</b></h2>
     <div class="persona">
       <div>
-        <div class="pgroup rv"><h3>PAIN POINTS</h3><ul><li>Designs copied from the last paper in the lab</li><li>Statistics help is weeks away</li><li>Mistakes surface only at review or analysis</li></ul></div>
-        <div class="pgroup rv"><h3>CHALLENGES</h3><ul><li>Balancing bench work, coursework and a thesis deadline</li><li>Justifying animal numbers to the ethics committee</li><li>Not knowing which design questions to ask</li></ul></div>
+        <div class="pgroup rv"><h3>PAIN POINTS</h3><ul><li>Designs reused from earlier lab papers, sometimes for comparability, sometimes by habit</li><li>Statistics help is weeks away</li><li>Mistakes surface only at review or analysis</li></ul></div>
+        <div class="pgroup rv"><h3>CHALLENGES</h3><ul><li>Balancing bench work, coursework and a thesis deadline</li><li>Justifying sample sizes to her PI, with no statistician to ask</li><li>Not knowing which design questions to ask</li></ul></div>
         <div class="pgroup rv"><h3>GOALS</h3><ul><li>Run a study that holds up the first time</li><li>Walk into PI meetings with a design she can defend</li><li>Learn statistics by doing, not by a separate course</li></ul></div>
       </div>
       <figure class="pcard rv" data-p="in">
@@ -392,7 +543,7 @@ a{color:inherit}
       <div class="grow" role="row" data-p="in"><b role="cell">Benchling AI</b><span role="cell">After data exists</span><span role="cell">Picks statistical methods and fits models</span><span role="cell">Too late to fix the design</span></div>
       <div class="grow" role="row" data-p="in"><b role="cell">Generic LLM in R</b><span role="cell">Any time</span><span role="cell">Writes code when asked</span><span role="cell">Answers what you ask, never asks what you missed</span></div>
       <div class="grow" role="row" data-p="in"><b role="cell">Human statistician</b><span role="cell">Before the study</span><span role="cell">Probing conversation</span><span role="cell">Scarce, especially for students</span></div>
-      <div class="grow me" role="row" data-p="in"><b role="cell">Critic</b><span role="cell">Before the study</span><span role="cell">AI interview + design health dashboard</span><span role="cell">This is the gap Critic fills</span></div>
+      <div class="grow me" role="row" data-p="in"><b role="cell">Critic</b><span role="cell">Before the study</span><span role="cell">Literature-grounded AI interview + cited design checks</span><span role="cell">This is the gap Critic fills</span></div>
     </div>
     <p class="src">Sources: NC3Rs EDA (eda.nc3rs.org.uk) · Benchling AI · EcoEvoRxiv preprint on LLMs for ecological statistics</p>
   </div>
@@ -404,15 +555,56 @@ a{color:inherit}
     <p class="label rv"><img src="images/projects/critic/dot.svg" width="18" height="18" alt="">User Flow</p>
     <h2 class="h2 rv">One loop from <b>draft to sign-off</b></h2>
     <div class="flow" data-p="read">
-      <div class="card" style="--k:0"><span class="num">01</span><h3>Describe study</h3><p>Goal, groups, measures and timing, in plain words. No diagram to draw.</p></div>
+      <div class="card" style="--k:0"><span class="num">01</span><h3>Add papers, describe study</h3><p>Upload the papers behind your hypothesis, then describe groups, measures and timing in plain words.</p></div>
       <img class="arr" style="--k:.6" src="images/projects/critic/arrow.svg" width="28" height="16" alt="">
       <div class="card" style="--k:1"><span class="num">02</span><h3>Critic asks</h3><p>One question at a time; each follow-up depends on the last answer.</p></div>
       <img class="arr" style="--k:1.6" src="images/projects/critic/arrow.svg" width="28" height="16" alt="">
-      <div class="card dark" style="--k:2"><span class="num">03</span><h3>Health dashboard</h3><p>Six checks, each with a status, the reason and a suggested fix.</p></div>
+      <div class="card dark" style="--k:2"><span class="num">03</span><h3>Design checks</h3><p>Core checks for every study, plus ones switched on by its design features, each with a status, the reason and a fix.</p></div>
       <img class="arr" style="--k:2.6" src="images/projects/critic/arrow.svg" width="28" height="16" alt="">
-      <div class="card" style="--k:3"><span class="num">04</span><h3>Share for sign-off</h3><p>A one-page summary for the PI and ethics committee, open risks included.</p></div>
+      <div class="card" style="--k:3"><span class="num">04</span><h3>Share for sign-off</h3><p>A one-page summary for the PI, ready as a pre-registration draft, open risks included.</p></div>
     </div>
     <p class="loop rv"><i aria-hidden="true">↺</i>Fixing a flag sends you back to step 02; Critic re-checks only what changed.</p>
+  </div>
+</section>
+
+<!-- 07b Question bank -->
+<section class="sec qb" id="questions">
+  <div class="wrap">
+    <p class="label rv"><img src="images/projects/critic/dot.svg" width="18" height="18" alt="">Question Bank</p>
+    <h2 class="h2 rv">What Critic asks, <b>and why it asks it</b></h2>
+    <p class="rv" style="font-size:18px;color:var(--text);margin-top:24px;max-width:900px;line-height:1.6">Every question maps to one check, explains itself, and is grounded in a paper. Core checks apply to every study; the rest switch on from your design’s features. Critic skips anything your papers or earlier answers already settle.</p>
+    <div class="gap" role="table" aria-label="Critic's question bank">
+      <div class="grow head" role="row"><span role="columnheader">Check</span><span role="columnheader">Example question</span><span role="columnheader">Why Critic asks it</span><span role="columnheader">Grounded in</span></div>
+      <div class="grow" role="row" data-p="in"><div role="cell"><b>Hypothesis</b><span class="tag">Core</span></div><span role="cell">“What result would prove you wrong?”</span><span role="cell">A test only means something if the hypothesis can fail.</span><div role="cell" class="cites"><span class="cite">Your papers</span></div></div>
+      <div class="grow" role="row" data-p="in"><div role="cell"><b>Independence</b><span class="tag">Core</span></div><span role="cell">“What is your unit: the fly, the vial, the plot, the species?”</span><span role="cell">Linked measurements inflate your sample size. Field and comparative studies have their own versions.</span><div role="cell" class="cites"><span class="cite">Hurlbert 1984</span><span class="cite">Lazic 2010</span></div></div>
+      <div class="grow" role="row" data-p="in"><div role="cell"><b>Power</b><span class="tag">Core</span></div><span role="cell">“What effect did your pilot or papers find, and what if it is smaller?”</span><span role="cell">Pilot and published effects are often inflated, so Critic also plans for a cautious one.</span><div role="cell" class="cites"><span class="cite">Cohen 1988</span><span class="cite">Albers &amp; Lakens 2018</span></div></div>
+      <div class="grow" role="row" data-p="in"><div role="cell"><b>Analysis plan</b><span class="tag">Core</span></div><span role="cell">“Which model, covering clustering and repeated timepoints, decided before the data?”</span><span role="cell">Choosing after seeing data, or testing many outcomes, inflates false positives.</span><div role="cell" class="cites"><span class="cite">Simmons et al. 2011</span></div></div>
+      <div class="grow" role="row" data-p="in"><div role="cell"><b>Comparability</b><span class="tag">Core</span></div><span role="cell">“Are you matching a previous study’s design?”</span><span role="cell">Reusing a design on purpose keeps results comparable. Critic then checks what you inherit.</span><div role="cell" class="cites"><span class="cite">Your papers</span></div></div>
+      <div class="grow alt" role="row" data-p="in"><div role="cell"><b>Controls</b><span class="tag c">If you manipulate</span></div><span role="cell">“What happens with the treatment alone?”</span><span role="cell">Separates the effect you want from side effects of the treatment.</span><div role="cell" class="cites"><span class="cite">ARRIVE 2.0</span></div></div>
+      <div class="grow alt" role="row" data-p="in"><div role="cell"><b>Randomisation</b><span class="tag c">If you manipulate</span></div><span role="cell">“How are samples assigned to groups?”</span><span role="cell">Stops hidden order or position effects from biasing the result.</span><div role="cell" class="cites"><span class="cite">ARRIVE 2.0</span></div></div>
+      <div class="grow alt" role="row" data-p="in"><div role="cell"><b>Blinding</b><span class="tag c">If you manipulate</span></div><span role="cell">“Does the scorer know which group a sample is in?”</span><span role="cell">Unblinded scoring tends to inflate effects.</span><div role="cell" class="cites"><span class="cite">Holman et al. 2015</span></div></div>
+      <div class="grow alt" role="row" data-p="in"><div role="cell"><b>Sex as a variable</b><span class="tag s">If two sexes</span></div><span role="cell">“Will you analyse males and females separately?”</span><span role="cell">Only asked for species with two sexes. Skipped for cell lines, plants, or a justified single-sex design.</span><div role="cell" class="cites"><span class="cite">Clayton &amp; Collins 2014</span></div></div>
+    </div>
+    <p class="src">References: Hurlbert 1984, Ecological Monographs · Lazic 2010, BMC Neuroscience · Cohen 1988, Statistical Power Analysis · Albers &amp; Lakens 2018, Journal of Experimental Social Psychology · Simmons, Nelson &amp; Simonsohn 2011, Psychological Science · Percie du Sert et al. 2020, ARRIVE 2.0, PLOS Biology · Holman et al. 2015, PLOS Biology · Clayton &amp; Collins 2014, Nature · Felsenstein 1985, American Naturalist · Czajka &amp; Lee 1990, Journal of Experimental Biology</p>
+  </div>
+</section>
+
+<!-- 07c Design features -->
+<section class="sec" id="features">
+  <div class="wrap">
+    <p class="label rv"><img src="images/projects/critic/dot.svg" width="18" height="18" alt="">Design Features</p>
+    <h2 class="h2 rv">Checks switch on from <b>what your design does</b></h2>
+    <p class="rv" style="font-size:18px;color:var(--text);margin-top:24px;max-width:900px;line-height:1.6">Study types overlap: a selection experiment is both evolution and lab work. So Critic doesn’t ask for a type. It asks a few yes/no questions about the design, and each “yes” switches on its own checks. Features combine freely.</p>
+    <div class="always rv"><b>Always on</b><span class="ch">Hypothesis</span><span class="ch">Independence</span><span class="ch">Power</span><span class="ch">Analysis plan</span><span class="ch">Comparability</span></div>
+    <div class="feat">
+      <div class="frow on rv"><b>Do you assign the treatment?</b><div class="adds"><i>+</i><span class="ch">Controls</span><span class="ch">Randomisation</span><span class="ch">Blinding</span></div><span class="yes">Yes in my thesis</span></div>
+      <div class="frow on rv"><b>Are samples grouped (vials, cages, plots, sites)?</b><div class="adds"><i>+</i><span class="ch">Clustering in the model</span><span class="ch">Spatial independence</span></div><span class="yes">Yes in my thesis</span></div>
+      <div class="frow on rv"><b>Are samples measured more than once?</b><div class="adds"><i>+</i><span class="ch">Repeated measures</span><span class="ch">Time × treatment power</span></div><span class="yes">Yes in my thesis</span></div>
+      <div class="frow on rv"><b>Do organisms have two sexes?</b><div class="adds"><i>+</i><span class="ch">Sex as a variable</span></div><span class="yes">Yes in my thesis</span></div>
+      <div class="frow rv"><b>Do samples share ancestry or lineage?</b><div class="adds"><i>+</i><span class="ch">Replicate populations</span><span class="ch">Shared ancestry</span></div><span class="yes">No in my thesis</span></div>
+      <div class="frow rv"><b>Do you observe rather than assign?</b><div class="adds"><i>+</i><span class="ch">Confounding</span><span class="ch">Selection bias</span><span class="ch">Missing data</span></div><span class="yes">No in my thesis</span></div>
+    </div>
+    <p class="src">My thesis switches on four features, which is why the dashboard shows “Experiment · clustered · repeated”. Shared ancestry: Felsenstein 1985. Purely descriptive work without a statistical test is out of scope, and Critic says so.</p>
   </div>
 </section>
 
@@ -423,7 +615,7 @@ a{color:inherit}
     <h2 class="h2 rv">Designed to be <b>trusted, not obeyed</b></h2>
     <div class="six">
       <div class="card rv" style="--d:0"><span class="num">01</span><h3>Ask before telling</h3><p>Opens with questions, not a verdict. Follow-ups depend on your answers.</p></div>
-      <div class="card rv" style="--d:1"><span class="num">02</span><h3>Show the reasoning</h3><p>Every flag links to the answer that triggered it, explained in plain words.</p></div>
+      <div class="card rv" style="--d:1"><span class="num">02</span><h3>Show reasoning and sources</h3><p>Every flag links to the answer that triggered it and the paper behind the advice.</p></div>
       <div class="card rv" style="--d:2"><span class="num">03</span><h3>Admit uncertainty</h3><p>Three levels: clear problem, possible problem, ask a statistician.</p></div>
       <div class="card rv" style="--d:0"><span class="num">04</span><h3>Never block</h3><p>Override any flag with a written reason; overrides appear in the sign-off.</p></div>
       <div class="card sage rv" style="--d:1"><span class="num">05</span><h3>Avoid over-trust</h3><p>A green dashboard says “no issues in what you told me”, never “correct”.</p></div>
@@ -433,20 +625,34 @@ a{color:inherit}
   </div>
 </section>
 
+<!-- 08b Failure states -->
+<section class="sec">
+  <div class="wrap">
+    <p class="label rv"><img src="images/projects/critic/dot.svg" width="18" height="18" alt="">Failure States</p>
+    <h2 class="h2 rv">When Critic <b>can’t help, it says so</b></h2>
+    <div class="fails">
+      <div class="fail rv"><div class="fh"><h3>Can’t read the PDF</h3><span class="r">Ask for a better source</span></div><div class="say2"><i class="orb" aria-hidden="true"></i><p>“I couldn’t read pages 3–7 of this scan. Upload a text PDF, or paste the methods section.”</p></div></div>
+      <div class="fail rv" style="--d:1"><div class="fh"><h3>Papers disagree</h3><span class="r">Show both, don’t pick</span></div><div class="say2"><i class="orb" aria-hidden="true"></i><p>“Two of your papers report opposite effects. I’ll plan for both and flag it for your PI.”</p></div></div>
+      <div class="fail rv"><div class="fh"><h3>No usable effect size</h3><span class="r">Say what’s missing</span></div><div class="say2"><i class="orb" aria-hidden="true"></i><p>“Your papers don’t report an effect I can use. Run a small pilot, or ask a statistician.”</p></div></div>
+      <div class="fail rv" style="--d:1"><div class="fh"><h3>No source</h3><span class="r">No source, no claim</span></div><div class="say2"><i class="orb" aria-hidden="true"></i><p>“I don’t have a source for this, so I won’t suggest it. This is one for a statistician.”</p></div></div>
+    </div>
+  </div>
+</section>
+
 <!-- 09 Key screens -->
 <section class="sec" id="screens">
   <div class="wrap">
     <p class="label rv"><img src="images/projects/critic/dot.svg" width="18" height="18" alt="">Key Screens</p>
     <h2 class="h2 rv">Three screens, <b>one rigorous loop</b></h2>
 
-    <div class="shot-wrap"><div class="shot" data-p="in"><img src="images/projects/critic/annot-design-health.png" width="2320" height="1141" alt="Design health dashboard with eight numbered notes: study context, design health, navigation, design checks, Ask Critic, send for sign-off, power explorer, Critic insight" loading="lazy"></div></div>
-    <div class="cap rv"><div class="ph"><b>01</b><span>Overview</span></div><div><h3>DESIGN HEALTH DASHBOARD</h3><p>The hero screen. Six checks, each with a status, the reason and a fix. The score always says it is based on what you told Critic, never that the design is correct.</p></div></div>
+    <div class="shot-wrap"><div class="shot" data-p="in"><img src="images/projects/critic/annot-design-health.png" width="2320" height="1141" alt="Dashboard with nine numbered notes: study context, design features, design status, Critic insight, based on, Ask Critic, send for sign-off, design checks, power explorer" loading="lazy"></div></div>
+    <div class="cap rv"><div class="ph"><b>01</b><span>Overview</span></div><div><h3>DESIGN STATUS · DRAFT V3, BEFORE THE INTERVIEW</h3><p>The hero screen, pre-filled from the protocol. Core checks plus ones switched on by the design’s features, each with a status, the reason and a fix. There is no overall score: the status counts what needs attention, and checks say “no issues found”, never “pass”.</p></div></div>
 
-    <div class="shot-wrap"><div class="shot" data-p="in"><img src="images/projects/critic/annot-critic-chat.png" width="2320" height="1150" alt="Critic chat with eight numbered notes: context, one question at a time, explain and act, answer bar, progress, live design checks, your answer, honest gaps" loading="lazy"></div></div>
-    <div class="cap rv"><div class="ph"><b>02</b><span>Interview</span></div><div><h3>CRITIC CHAT</h3><p>One question at a time. Every answer updates the live checks on the right. Skip and “Not sure” are first-class answers, kept visible as open risks.</p></div></div>
+    <div class="shot-wrap"><div class="shot" data-p="in"><img src="images/projects/critic/annot-critic-chat.png" width="2320" height="1157" alt="Critic chat with nine numbered notes: context, one question at a time, why I'm asking, cited advice, answer bar, progress, your answer, live design checks, sources in use" loading="lazy"></div></div>
+    <div class="cap rv"><div class="ph"><b>02</b><span>Interview</span></div><div><h3>CRITIC CHAT · DURING THE INTERVIEW, QUESTION 7</h3><p>One question at a time, each with a “why I’m asking” line. Critic offers every valid route, like averaging per vial or a mixed model, with sources you can open. Every answer updates the live checks.</p></div></div>
 
-    <div class="shot-wrap"><div class="shot" data-p="in"><img src="images/projects/critic/annot-signoff.png" width="2320" height="1141" alt="Sign-off summary with eight numbered notes: study at a glance, checks with history, overrides stay visible, key assumptions, export and send, animals requested, sex as a variable, PI sign-off" loading="lazy"></div></div>
-    <div class="cap rv"><div class="ph"><b>03</b><span>Hand-off</span></div><div><h3>SIGN-OFF SUMMARY</h3><p>A one-page export for the PI and ethics committee. Overrides and open risks are listed, not hidden, so the human reviewer makes the final call.</p></div></div>
+    <div class="shot-wrap"><div class="shot" data-p="in"><img src="images/projects/critic/annot-signoff.png" width="2320" height="1150" alt="Sign-off summary with nine numbered notes: study at a glance, checks with history, overrides stay visible, key assumptions, pre-registration draft, export and send, sample size, sex as a variable, PI sign-off" loading="lazy"></div></div>
+    <div class="cap rv"><div class="ph"><b>03</b><span>Hand-off</span></div><div><h3>SIGN-OFF SUMMARY · AFTER THE INTERVIEW</h3><p>A one-page summary for the PI, and an ethics committee where one applies. It doubles as a pre-registration draft mapped to the OSF template, with missing fields, overrides and open risks listed, not hidden.</p></div></div>
   </div>
 </section>
 
@@ -455,13 +661,13 @@ a{color:inherit}
   <div class="wrap">
     <p class="label rv"><img src="images/projects/critic/dot.svg" width="18" height="18" alt="">Living Design</p>
     <h2 class="h2 rv">Designs that remember <b>why they were made</b></h2>
-    <p class="lead rv">Every study rests on assumptions: an effect size from a pilot, a hypothesis from a paper, a guess that males and females respond alike. Critic turns them into tracked items, with photos, spreadsheets and papers attached as evidence, and re-checks the design whenever new data arrives.</p>
-    <div class="shot-wrap"><div class="shot" data-p="in"><img src="images/projects/critic/annot-assumptions.png" width="2320" height="1142" alt="Assumptions ledger with nine numbered notes: filters, assumption, evidence chips, feeds, status, log new items, Critic noticed, impact, evidence timeline" loading="lazy"></div></div>
+    <p class="lead rv">Every study rests on assumptions: an effect size from a pilot, a hypothesis from a paper, a plan to lose fewer than 10% of vials. Critic tracks them with evidence attached. During the study it checks only process data, like counts, losses and protocol notes. Outcome results stay sealed until data collection ends, so watching the study can’t bias it.</p>
+    <div class="shot-wrap"><div class="shot" data-p="in"><img src="images/projects/critic/annot-assumptions.png" width="2320" height="1141" alt="Assumptions ledger with ten numbered notes: filters, process assumption, sealed, evidence chips, feeds, log new items, Critic noticed, impact, results stay sealed, evidence timeline" loading="lazy"></div></div>
     <div class="four">
       <div class="card rv" style="--d:0"><span class="num">01</span><h3>Log</h3><p>Hypotheses and assumptions become items, each linked to the check it feeds, with evidence attached.</p></div>
-      <div class="card rv" style="--d:1"><span class="num">02</span><h3>New data arrives</h3><p>Each upload is checked against the assumptions it touches, not just stored.</p></div>
-      <div class="card dark rv" style="--d:2"><span class="num">03</span><h3>Critic flags</h3><p>When evidence contradicts an assumption, the affected check re-runs: power 0.82 → 0.61, 32 vials needed.</p></div>
-      <div class="card rv" style="--d:3"><span class="num">04</span><h3>You revise</h3><p>The change and its reason are logged, so the PI and future you can see why the design moved.</p></div>
+      <div class="card rv" style="--d:1"><span class="num">02</span><h3>New data arrives</h3><p>Counts, losses and protocol notes are checked against your assumptions. Outcome results stay sealed.</p></div>
+      <div class="card dark rv" style="--d:2"><span class="num">03</span><h3>Critic warns</h3><p>When attrition or protocol drift breaks an assumption, Critic flags it and shows the impact on the design.</p></div>
+      <div class="card rv" style="--d:3"><span class="num">04</span><h3>You decide, on record</h3><p>Apply a rule you set in advance, like replacing lost vials, or log a deviation. The PI sees why.</p></div>
     </div>
     <div class="two">
       <div class="card sage rv"><h3>Not a lab notebook</h3><p>Critic logs only what supports a design decision. Full lab notebooks are already covered by tools like Benchling and LabArchives; Critic links to them instead of replacing them.</p></div>
@@ -475,14 +681,21 @@ a{color:inherit}
   <div class="wrap">
     <p class="label rv"><img src="images/projects/critic/dot.svg" width="18" height="18" alt="">Success Metrics</p>
     <h2 class="h2 rv">How I will know <b>it works</b></h2>
+    <p class="mlab rv">LAB STUDY · CRITIC VS THE NC3RS EDA VS A HUMAN STATISTICIAN</p>
     <div class="five">
-      <div class="metric dark rv" style="--d:0"><h3>Flaws caught</h3><p>Seeded flaws found per design, Critic vs checklist</p><span class="pill">Higher with Critic</span></div>
-      <div class="metric rv" style="--d:1"><h3>Time to review</h3><p>Minutes per design</p><span class="pill">Close to checklist</span></div>
+      <div class="metric dark rv" style="--d:0"><h3>Flaws caught</h3><p>Seeded flaws found per design, in each condition</p><span class="pill">Close to a statistician</span></div>
+      <div class="metric rv" style="--d:1"><h3>Time to review</h3><p>Minutes per design, in each condition</p><span class="pill">Faster than a statistician</span></div>
       <div class="metric rv" style="--d:2"><h3>Calibration</h3><p>Confidence vs flaws actually found</p><span class="pill">Confidence tracks accuracy</span></div>
-      <div class="metric rv" style="--d:3"><h3>Over-trust</h3><p>Share calling a flawed green design “correct”</p><span class="pill">As low as possible</span></div>
+      <div class="metric rv" style="--d:3"><h3>Over-trust</h3><p>Share calling a flawed design with no flags “correct”</p><span class="pill">As low as possible</span></div>
       <div class="metric rv" style="--d:4"><h3>Usefulness</h3><p>“Would you use this on your next study?” (1–7)</p><span class="pill">Majority 5+</span></div>
     </div>
-    <p class="foot rv">Study design: participants review seeded-flaw designs in two conditions (checklist vs Critic), counterbalanced. Analysed with a mixed-effects model with participant as a random effect, the same method as my thesis. Non-significant results will be reported plainly.</p>
+    <p class="mlab rv">REAL OUTCOMES · PILOT IN A FEW LABS FOR ONE TERM</p>
+    <div class="three-m">
+      <div class="metric rv" style="--d:0"><h3>Designs changed</h3><p>Share of studies whose design changes after Critic, and which checks drove it</p><span class="pill">Changes, not just clicks</span></div>
+      <div class="metric rv" style="--d:1"><h3>PI feedback</h3><p>PIs rate sign-off summaries for clarity and completeness</p><span class="pill">Useful at sign-off</span></div>
+      <div class="metric rv" style="--d:2"><h3>Unlogged deviations</h3><p>Problems found later that were never logged. Logged deviations should rise; that is the point.</p><span class="pill">Fewer unlogged</span></div>
+    </div>
+    <p class="foot rv">Lab study: participants review designs with flaws seeded by an independent statistician, plus real past designs with known problems, so Critic is never tested on its own question bank. Three counterbalanced conditions, analysed with a mixed-effects model (participant as a random effect), the same method as my thesis. Field pilot: track the real outcomes above for a term. Non-significant results will be reported plainly.</p>
   </div>
 </section>
 
@@ -491,7 +704,7 @@ a{color:inherit}
   <div class="wrap">
     <p class="pre rv">And that’s the loop…</p>
     <h2 data-p="read" aria-label="Question, test, measure, revise."><span style="--k:0">Question,</span> <span style="--k:1">test,</span><br><span style="--k:2">measure,</span> <span style="--k:3">revise.</span></h2>
-    <p class="say rv">The same loop I learned at the bench, applied to the people doing the science.</p>
+    <p class="say rv">The same loop I learned in research, applied to the people doing the science.</p>
     <div class="end rv"><span class="chip"><img src="images/projects/critic/mark.svg" width="28" height="28" alt="">Hemant Sharma · Game &amp; interaction designer</span><a href="/" data-home>← All projects</a></div>
   </div>
 </section>
