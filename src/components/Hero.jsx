@@ -25,7 +25,7 @@ export default function Hero() {
           </h1>
 
           <div className={styles.heroBio}>
-            <p>Biologist turned game &amp; UX designer.</p>
+            <p>Scientist turned game &amp; UX designer.</p>
             <p>I draw systems, pick the one that breaks the least,</p>
             <p>and build until someone else can use it.</p>
             <p>Also fluent in <strong>3D modelling (Maya, Blender)</strong> and <strong>Arduino / IoT</strong> prototyping.</p>

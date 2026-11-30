@@ -184,7 +184,7 @@ export default function Evolution() {
         <canvas ref={cv} className="evo-canvas" />
         <div className="evo-top">
           <div><span className="k">HUMAN</span><span className="d">How the method evolved</span></div>
-          <div className="r"><span className="k">2017 — 2026</span><span className="d">Bench biologist to systems designer</span></div>
+          <div className="r"><span className="k">2017 — 2026</span><span className="d">Science researcher to systems designer</span></div>
         </div>
         <div className="evo-copy" ref={(el) => (txt.current.copy = el)}>
           <div className="evo-code" ref={(el) => (txt.current.code = el)}>STAGE 01 / 05</div>

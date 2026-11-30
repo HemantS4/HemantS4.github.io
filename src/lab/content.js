@@ -8,7 +8,7 @@ import { projectsData } from '../data/projects/index.js'
 export const identity = {
   name: 'Hemant Sharma',
   specimen: 'Homo ludens',
-  roles: ['Biologist', 'Researcher', 'Gamer', 'Creative Technologist'],
+  roles: ['Scientist', 'Researcher', 'Gamer', 'Creative Technologist'],
   location: 'Bengaluru, IN',
   coords: '12.9716° N  77.5946° E',
   email: 'sharmah677@gmail.com',
@@ -32,8 +32,8 @@ export const research = {
 }
 
 export const timeline = [
-  { year: '2017', title: 'BS-MS Biological Sciences', where: 'IISER Mohali', note: 'Bench research on Drosophila. Learned to observe before touching anything.' },
-  { year: '2023', title: 'Graduated, dual degree', where: 'IISER Mohali', note: 'Five years of protocols, controls, spreadsheets and failed runs.' },
+  { year: '2017', title: 'BS-MS Biological Sciences', where: 'IISER Mohali', note: 'Five years of physics, chemistry, maths and biology, majoring in biology. Learned to observe before touching anything.' },
+  { year: '2023', title: 'Graduated, dual degree', where: 'IISER Mohali', note: 'Year-long thesis on fruit fly behaviour: controls, imaging, spreadsheets and failed runs.' },
   { year: '2024', title: 'M.Des. Digital Game Design', where: 'National Institute of Design', note: 'Swapped the lab bench for playtests. Same method, new specimen.' },
   { year: '2025', title: 'Game Systems Designer', where: 'Moti · IGDC IP Connect', note: 'Core loop, economy and progression for a 3D cozy game in one week.' },
   { year: '2026', title: 'Level Designer & Developer', where: 'Leelaland Studios', note: 'Unity game teaching children to spot digital scams.' },

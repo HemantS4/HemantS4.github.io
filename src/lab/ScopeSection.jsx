@@ -91,7 +91,7 @@ export default function ScopeSection() {
             <span>FRAME STABLE · {identity.coords}</span>
           </div>
           <h1 className="hero-words">
-            <span className="w red">Biologist</span>
+            <span className="w red">Scientist</span>
             <span className="w outline">Researcher</span>
             <span className="w">Gamer</span>
             <span className="w red-outline">Creative Tech</span>
@@ -126,7 +126,7 @@ export default function ScopeSection() {
             ))}
           </div>
           <p className="eject-quote" ref={set('ejectQuote')}>
-            Six years at the bench.<br /><em>Everything I learned there came with me.</em>
+            Five years of science, one year of research.<br /><em>Everything I learned there came with me.</em>
           </p>
         </div>
 
@@ -169,8 +169,8 @@ export default function ScopeSection() {
             <h2 data-scr={identity.name.toUpperCase()}>{identity.name.toUpperCase()}</h2>
             <div className="hp-sub"><i>{identity.specimen}</i> · game systems designer</div>
             <p>
-              Biologist by training, game designer by choice. Five years at IISER Mohali studying how
-              fruit flies behave taught me to watch first, form a question, and test it. I now run the
+              Scientist by training, game designer by choice. A five-year science degree at IISER Mohali,
+              ending in a year-long thesis on how fruit flies behave, taught me to watch first, form a question, and test it. I now run the
               same loop on players: systems, core loops, economies and the interfaces around them.
             </p>
           </div>
