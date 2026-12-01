@@ -336,7 +336,7 @@ a{color:inherit}
     <div class="over">
       <div class="rv">
         <h2>Overview</h2>
-        <p>Critic is a web tool that reviews the design of studies that end in a statistical test. You add the papers your hypothesis comes from, state the questions your study must answer, and describe the plan in plain words. Critic reviews each question the way a good statistician would, checks it against earlier studies so you don’t repeat work that’s already been done, grounds every suggestion in a cited paper, and shows what is solid, what is risky, and how to fix it. It is designed to generalise across lab, field and evolution work, and will be validated first in lab biology.</p>
+        <p>Critic is a web tool that reviews the design of studies that end in a statistical test. It is designed to generalise across lab, field and evolution work, and will be validated first in lab biology. You add the papers your hypothesis comes from, state the questions your study must answer, and describe the plan in plain words. Critic reviews each question the way a good statistician would, checks it against earlier studies so you don’t repeat work that’s already been done, grounds every suggestion in a cited paper, and shows a design health dashboard: what is solid, what is risky, and how to fix it. It doesn’t do the thinking for you; it checks the thinking you bring.</p>
         <p>It grew out of my five-year science degree, majoring in biology, and a year-long thesis in an evolutionary biology lab, where my hypothesis came from the literature and one missing control could have made a year of work meaningless.</p>
       </div>
       <div class="rv" style="--d:1">
@@ -389,21 +389,21 @@ a{color:inherit}
       <div class="pain" data-p="read">
         <div class="big"><p class="n">01</p><p class="t">Timing</p></div>
         <div class="tl" style="background:#b9c7b3"></div>
-        <div class="q"><p class="steps"><i style="background:#b9c7b3">1</i><i>2</i><i>3</i><span>too late</span></p>
+        <div class="q"><p class="steps"><i style="background:#b9c7b3">1</i><i>2</i><i>3</i><span>Flaws found too late</span></p>
           <blockquote>“I only found out my vials were the real sample size when a reviewer pointed it out. Six months of data, analysed wrong.”</blockquote>
           <div class="who"><i aria-hidden="true"></i><div><b>PhD student · fly lab</b><small>Illustrative quote</small></div></div></div>
       </div>
       <div class="pain" data-p="read">
         <div class="big"><p class="n">02</p><p class="t">Access</p></div>
         <div class="tl" style="background:#c9c9c9"></div>
-        <div class="q"><p class="steps"><i>1</i><i style="background:#9a9a9a;color:#fff">2</i><i>3</i><span>on call</span></p>
+        <div class="q"><p class="steps"><i>1</i><i style="background:#9a9a9a;color:#fff">2</i><i>3</i><span>No statistician on call</span></p>
           <blockquote>“Our core statistician has a three-week queue. So we copy the design from the last paper and hope it holds.”</blockquote>
           <div class="who"><i aria-hidden="true"></i><div><b>Postdoc · mouse behaviour</b><small>Illustrative quote</small></div></div></div>
       </div>
       <div class="pain" data-p="read">
         <div class="big"><p class="n">03</p><p class="t">Friction</p></div>
         <div class="tl" style="background:#1c1c1c"></div>
-        <div class="q"><p class="steps"><i>1</i><i>2</i><i style="background:#1c1c1c;color:#fff">3</i><span>paperwork</span></p>
+        <div class="q"><p class="steps"><i>1</i><i>2</i><i style="background:#1c1c1c;color:#fff">3</i><span>Checklists feel like paperwork</span></p>
           <blockquote>“The design tool makes me draw my whole experiment as a diagram. I skip it and plan from memory.”</blockquote>
           <div class="who"><i aria-hidden="true"></i><div><b>MS student · cell biology</b><small>Illustrative quote</small></div></div></div>
       </div>
@@ -415,7 +415,7 @@ a{color:inherit}
 <section class="sec sol" id="solution">
   <div class="wrap">
     <p class="label rv"><img src="images/projects/critic/dot.svg" width="18" height="18" alt="">The Solution</p>
-    <h2 class="h2 words" data-p="read" data-fx="words">An AI critic that reviews the questions you bring, checks them against your papers and earlier studies, and turns the review into a <b>clear, cited design review</b> before you collect a single data point.</h2>
+    <h2 class="h2 words" data-p="read" data-fx="words">An AI critic that reviews the questions you bring, checks them against your papers and earlier studies, and turns the review into a <b>clear, cited design health dashboard</b> before you collect a single data point.</h2>
     <p class="chip rv"><img src="images/projects/critic/mark.svg" width="28" height="28" alt="">Designed for rigorous science</p>
     <div class="three">
       <div class="card rv" style="--d:0"><span class="num">01</span><h3>Reviews, doesn’t replace</h3><p>You lead with your own questions. Critic checks each one is relevant and sound, and follows up only where something is unclear.</p></div>
@@ -485,7 +485,7 @@ a{color:inherit}
       <div data-p="read" data-fx="rows">
         <div class="prow"><div class="ph"><b>1</b><span>Discovery</span></div><div><h3>Understanding the Problem</h3><p>Interviews with 8–10 researchers on how study designs get checked today, and by whom.</p></div></div>
         <div class="prow"><div class="ph"><b>2</b><span>Research</span></div><div><h3>Design Autopsy</h3><p>Tagging the flaws in 10–15 real study designs to build a seeded test set.</p></div></div>
-        <div class="prow"><div class="ph"><b>3</b><span>Strategy</span></div><div><h3>Defining the Critic</h3><p>Turning findings into review checks, including a prior-work check, that adapt to the design’s features.</p></div></div>
+        <div class="prow"><div class="ph"><b>3</b><span>Strategy</span></div><div><h3>Defining the Critic</h3><p>Turning findings into review checks, including a prior-work check, that adapt to the study’s design.</p></div></div>
         <div class="prow"><div class="ph"><b>4</b><span>Design</span></div><div><h3>Wizard-of-Oz &amp; Prototyping</h3><p>Playing the AI over chat first, then designing the dashboard in Figma.</p></div></div>
         <div class="prow"><div class="ph"><b>5</b><span>Delivery</span></div><div><h3>Testing like an Experiment</h3><p>Critic vs the NC3Rs EDA and a human statistician, then real outcomes over a term.</p></div></div>
       </div>
@@ -544,7 +544,7 @@ a{color:inherit}
       <div class="grow" role="row" data-p="in"><b role="cell">Benchling AI</b><span role="cell">After data exists</span><span role="cell">Picks statistical methods and fits models</span><span role="cell">Too late to fix the design</span></div>
       <div class="grow" role="row" data-p="in"><b role="cell">Generic LLM in R</b><span role="cell">Any time</span><span role="cell">Writes code when asked</span><span role="cell">Answers what you ask, never asks what you missed</span></div>
       <div class="grow" role="row" data-p="in"><b role="cell">Human statistician</b><span role="cell">Before the study</span><span role="cell">Probing conversation</span><span role="cell">Scarce, especially for students</span></div>
-      <div class="grow me" role="row" data-p="in"><b role="cell">Critic</b><span role="cell">Before the study</span><span role="cell">Literature-grounded review of your own questions + prior-work check + cited design checks</span><span role="cell">This is the gap Critic fills</span></div>
+      <div class="grow me" role="row" data-p="in"><b role="cell">Critic</b><span role="cell">Before the study</span><span role="cell">Literature-grounded review of your own questions + prior-work check + design health dashboard</span><span role="cell">This is the gap Critic fills</span></div>
     </div>
     <p class="src">Sources: NC3Rs EDA (eda.nc3rs.org.uk) · Benchling AI · EcoEvoRxiv preprint on LLMs for ecological statistics</p>
   </div>
@@ -573,7 +573,7 @@ a{color:inherit}
   <div class="wrap">
     <p class="label rv"><img src="images/projects/critic/dot.svg" width="18" height="18" alt="">Design Checks</p>
     <h2 class="h2 rv">What Critic checks, <b>and why</b></h2>
-    <p class="rv" style="font-size:18px;color:var(--text);margin-top:24px;max-width:900px;line-height:1.6">Every check reviews one part of the design you describe, explains itself, and is grounded in a paper. Six core checks apply to every study, including a prior-work check for overlap with published studies; the rest switch on from your design’s features. Critic asks a follow-up only where your questions or papers leave something unclear.</p>
+    <p class="rv" style="font-size:18px;color:var(--text);margin-top:24px;max-width:900px;line-height:1.6">Every check reviews one part of the design you describe, explains itself, and is grounded in a paper. Core checks apply to every study, including a prior-work check for overlap with published studies; the rest switch on from your design’s features. Critic asks a follow-up only where your questions or papers leave something unclear.</p>
     <div class="gap" role="table" aria-label="What Critic checks">
       <div class="grow head" role="row"><span role="columnheader">Check</span><span role="columnheader">Follow-up, only if unclear</span><span role="columnheader">Why it matters</span><span role="columnheader">Grounded in</span></div>
       <div class="grow" role="row" data-p="in"><div role="cell"><b>Hypothesis</b><span class="tag">Core</span></div><span role="cell">“What result would prove you wrong?”</span><span role="cell">A test only means something if the hypothesis can fail.</span><div role="cell" class="cites"><span class="cite">Your papers</span></div></div>
