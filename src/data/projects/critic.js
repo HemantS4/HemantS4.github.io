@@ -8,7 +8,7 @@ export const project = {
     title: 'Critic',
     category: 'UX Case Study · Scientific Tools · AI',
     year: '2026',
-    description: 'An AI design critic that questions a preclinical experiment before it runs. A researcher describes the study in plain words; Critic asks the follow-up questions a good statistician would ask, then shows a design health dashboard: what is solid, what is risky, and how to fix it.',
+    description: 'An AI design critic for preclinical experiments. The researcher brings the hypothesis and the questions; Critic checks they are relevant, sound and not already answered by earlier studies, then shows a design health dashboard: what is solid, what is risky, and how to fix it.',
     shortDescription: 'AI design critic for preclinical experiments',
     tools: ['Figma', 'User Interviews', 'Prototyping', 'R'],
     thumbnail: `${BASE_URL}images/projects/critic/hero-dashboard.png`,
